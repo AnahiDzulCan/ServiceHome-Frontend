@@ -22,6 +22,7 @@ createRoot(document.getElementById('root')!).render(
           colorBorder: '#e5e7eb',
           colorBgLayout: '#f5f7fb',
           borderRadius: 12,
+          controlHeightLG: 50, // alto de inputs, selects y botones size="large"
           fontFamily: 'Inter, sans-serif',
         },
       }}

@@ -23,6 +23,24 @@
   color: var(--color-muted);
 }
 
+.app-form .ant-input-number {
+  width: 100%;
+}
+
+/* Dos campos lado a lado (nombre + apellidos); uno debajo del otro en pantallas angostas */
+.app-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 420px) {
+  .app-form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
 .app-form .ant-btn-primary {
   height: 52px;
   margin-top: 4px;

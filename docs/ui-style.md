@@ -51,7 +51,7 @@ Excepciones: `border-radius: 50%` (círculos) y el `theme.token` de antd (secci�
 ## 2. Ant Design con el mismo tema
 
 `main.tsx` envuelve la app en `ConfigProvider` (locale `es_ES`) con estos valores de `theme.token`, que deben coincidir con los tokens de arriba:
-`colorPrimary`, `colorText`, `colorTextSecondary`, `colorBorder`, `colorBgLayout`, `borderRadius: 12`, `fontFamily: 'Inter, sans-serif'`.
+`colorPrimary`, `colorText`, `colorTextSecondary`, `colorBorder`, `colorBgLayout`, `borderRadius: 12`, `controlHeightLG: 50` (alto de todo control `size="large"`: inputs, selects, botones), `fontFamily: 'Inter, sans-serif'`.
 Si cambia un token CSS, se cambia también aquí.
 
 ## 3. Cuándo antd y cuándo CSS propio
@@ -92,6 +92,9 @@ Los títulos de sección usan la clase `.section-title`.
 - Al final, un único botón principal: `<Button type="primary" htmlType="submit" size="large" block>`, con `loading` mientras se envía.
 - Las reglas de validación repiten los límites de la base (mín./máx. de caracteres) con mensajes en español.
 - Campos opcionales: escribir "(opcional)" en el label.
+- Dos campos cortos lado a lado (nombre + apellidos, contraseña + confirmar): envolverlos en `<div className="app-form-row">`; en pantallas angostas quedan uno debajo del otro.
+- Inputs de texto con ícono `prefix` (como Login), para que todos tengan la misma altura y estilo.
+- Reglas de validación reutilizables de auth (contraseña, confirmar, teléfono) en `features/auth/validation.ts`.
 
 **Modales**: `centered`, `footer={null}` (el botón va dentro del formulario), `width` entre 440 y 560, `afterClose={() => form.resetFields()}`.
 

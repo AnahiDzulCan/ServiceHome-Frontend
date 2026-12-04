@@ -9,7 +9,9 @@ import { PublicOnly, RequireRole, RequireVerifiedTechnician, RootRedirect } from
 // Cada página se descarga solo cuando se visita
 const Login = lazy(() => import('../features/auth/pages/Login'));
 const RoleSelection = lazy(() => import('../features/auth/pages/RoleSelection'));
-const PublicComingSoon = lazy(() => import('../features/auth/pages/PublicComingSoon'));
+const Register = lazy(() => import('../features/auth/pages/Register'));
+const ForgotPassword = lazy(() => import('../features/auth/pages/ForgotPassword'));
+const ResetPassword = lazy(() => import('../features/auth/pages/ResetPassword'));
 const NotFound = lazy(() => import('../components/common/NotFound'));
 const ClientHome = lazy(() => import('../features/home/pages/ClientHome'));
 
@@ -24,10 +26,13 @@ export default function AppRouter() {
         <Route element={<PublicOnly />}>
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<RoleSelection />} />
-          <Route path="/registro/cliente" element={<PublicComingSoon title="Registro de cliente" />} />
-          <Route path="/registro/tecnico" element={<PublicComingSoon title="Registro de técnico" />} />
-          <Route path="/recuperar" element={<PublicComingSoon title="Recuperar contraseña" />} />
+          <Route path="/registro/cliente" element={<Register role="cliente" />} />
+          <Route path="/registro/tecnico" element={<Register role="tecnico" />} />
+          <Route path="/recuperar" element={<ForgotPassword />} />
         </Route>
+
+        {/* Fuera de PublicOnly: el enlace del correo crea una sesión temporal */}
+        <Route path="/restablecer" element={<ResetPassword />} />
 
         {/* Cliente */}
         <Route path="/cliente" element={<RequireRole role="cliente" />}>

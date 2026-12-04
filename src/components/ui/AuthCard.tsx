@@ -2,30 +2,30 @@ import type { ReactNode } from 'react';
 import '../../styles/components/auth-card.css';
 
 interface Props {
-  icono: ReactNode;
-  titulo: string;
-  subtitulo: string;
-  pie?: ReactNode;
-  anchoMaximo?: number;
+  icon: ReactNode;
+  title: string;
+  subtitle: string;
+  footer?: ReactNode;
+  maxWidth?: number;
   children: ReactNode;
 }
 
-export default function TarjetaAuth({
-  icono,
-  titulo,
-  subtitulo,
-  pie,
-  anchoMaximo = 420,
+export default function AuthCard({
+  icon,
+  title,
+  subtitle,
+  footer,
+  maxWidth = 420,
   children,
 }: Props) {
   return (
     <main className="auth-page">
-      <section className="auth-card fade-in" style={{ maxWidth: anchoMaximo }}>
-        <div className="auth-icon">{icono}</div>
-        <h1 className="auth-title">{titulo}</h1>
-        <p className="auth-subtitle">{subtitulo}</p>
+      <section className="auth-card fade-in" style={{ maxWidth }}>
+        <div className="auth-icon">{icon}</div>
+        <h1 className="auth-title">{title}</h1>
+        <p className="auth-subtitle">{subtitle}</p>
         {children}
-        {pie && <p className="auth-footer">{pie}</p>}
+        {footer && <p className="auth-footer">{footer}</p>}
       </section>
     </main>
   );

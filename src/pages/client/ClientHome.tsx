@@ -8,16 +8,16 @@ import type { Category } from '../../types/catalog';
 import '../../styles/pages/client-home.css';
 
 interface Props {
-  nombre?: string;
+  name?: string;
 }
 
-export default function ClientHome({ nombre = 'Anahí' }: Props) {
+export default function ClientHome({ name = 'Anahí' }: Props) {
   const [selected, setSelected] = useState<Category | null>(null);
   const [open, setOpen] = useState(false);
 
   // El saludo va solo en el primer banner
   const items = mockAnnouncements.map((a, i) =>
-    i === 0 ? { ...a, eyebrow: `Hola, ${nombre}` } : a,
+    i === 0 ? { ...a, eyebrow: `Hola, ${name}` } : a,
   );
 
   const handleSelect = (category: Category) => {

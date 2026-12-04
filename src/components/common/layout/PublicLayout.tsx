@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom';
 
-export default function LayoutPublico() {
+export default function PublicLayout() {
   return (
     <div>
       <header>Header público</header>

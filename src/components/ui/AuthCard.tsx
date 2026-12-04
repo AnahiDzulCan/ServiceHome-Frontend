@@ -7,7 +7,7 @@ interface Props {
   subtitle: string;
   footer?: ReactNode;
   maxWidth?: number;
-  children: ReactNode;
+  children?: ReactNode;
 }
 
 export default function AuthCard({

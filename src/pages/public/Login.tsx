@@ -1,7 +1,9 @@
-import { Button, Form, Input } from 'antd';
+import { useState } from 'react';
+import { Button, Form, Input, message } from 'antd';
 import { LockOutlined, LoginOutlined, MailOutlined } from '@ant-design/icons';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import AuthCard from '../../components/ui/AuthCard';
+import { signIn } from '../../features/auth/api';
 import '../../styles/components/form.css';
 import '../../styles/pages/login.css';
 
@@ -11,15 +13,27 @@ interface LoginValues {
 }
 
 export default function Login() {
-  const navigate = useNavigate();
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleFinish = (values: LoginValues) => {
-    console.log(values); // solo para ver qué captura el formulario
-    navigate('/seleccionRol'); // temporal, hasta tener el back
+  // Si el login funciona, AuthProvider carga el rol y PublicOnly redirige solo
+  const handleFinish = async (values: LoginValues) => {
+    setSubmitting(true);
+    const error = await signIn(values.email, values.password);
+    setSubmitting(false);
+    if (error) message.error(error);
   };
 
   return (
-    <AuthCard icon={<LoginOutlined />} title="Bienvenido" subtitle="Inicia sesión en tu cuenta">
+    <AuthCard
+      icon={<LoginOutlined />}
+      title="Bienvenido"
+      subtitle="Inicia sesión en tu cuenta"
+      footer={
+        <>
+          ¿No tienes cuenta? <Link to="/registro">Regístrate</Link>
+        </>
+      }
+    >
       <Form<LoginValues>
         className="app-form"
         layout="vertical"
@@ -34,7 +48,12 @@ export default function Login() {
             { type: 'email', message: 'Correo no válido' },
           ]}
         >
-          <Input size="large" prefix={<MailOutlined />} placeholder="tu@ejemplo.com" />
+          <Input
+            size="large"
+            prefix={<MailOutlined />}
+            placeholder="tu@ejemplo.com"
+            autoComplete="email"
+          />
         </Form.Item>
 
         <Form.Item
@@ -47,10 +66,15 @@ export default function Login() {
             </div>
           }
         >
-          <Input.Password size="large" prefix={<LockOutlined />} placeholder="••••••••" />
+          <Input.Password
+            size="large"
+            prefix={<LockOutlined />}
+            placeholder="••••••••"
+            autoComplete="current-password"
+          />
         </Form.Item>
 
-        <Button type="primary" htmlType="submit" size="large" block>
+        <Button type="primary" htmlType="submit" size="large" block loading={submitting}>
           Iniciar sesión
         </Button>
       </Form>

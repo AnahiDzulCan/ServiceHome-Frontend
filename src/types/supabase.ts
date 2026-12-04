@@ -12,6 +12,31 @@ export type Database = {
   __InternalSupabase: {
     PostgrestVersion: "14.18"
   }
+  graphql_public: {
+    Tables: {
+      [_ in never]: never
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      graphql: {
+        Args: {
+          extensions?: Json
+          operationName?: string
+          query?: string
+          variables?: Json
+        }
+        Returns: Json
+      }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
   public: {
     Tables: {
       invoice_items: {
@@ -24,12 +49,13 @@ export type Database = {
           precio_unitario: number
           unidad: string
         }
+        ComputedFields: never
         Insert: {
           cantidad: number
           descripcion: string
           factura_id: string
           id?: never
-          importe?: number | null
+          importe?: never
           precio_unitario: number
           unidad?: string
         }
@@ -38,7 +64,7 @@ export type Database = {
           descripcion?: string
           factura_id?: string
           id?: never
-          importe?: number | null
+          importe?: never
           precio_unitario?: number
           unidad?: string
         }
@@ -65,6 +91,7 @@ export type Database = {
           total: number | null
           total_materiales: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           excede_referencia?: boolean
@@ -74,7 +101,7 @@ export type Database = {
           notas?: string | null
           solicitud_id: string
           tecnico_id: string
-          total?: number | null
+          total?: never
           total_materiales?: number
         }
         Update: {
@@ -86,7 +113,7 @@ export type Database = {
           notas?: string | null
           solicitud_id?: string
           tecnico_id?: string
-          total?: number | null
+          total?: never
           total_materiales?: number
         }
         Relationships: [
@@ -122,6 +149,7 @@ export type Database = {
           solicitud_id: string | null
           usuario_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: never
@@ -182,6 +210,7 @@ export type Database = {
           updated_at: string
           zona_id: number | null
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           apellidos?: string
@@ -224,6 +253,7 @@ export type Database = {
           id: number
           solicitud_id: string
         }
+        ComputedFields: never
         Insert: {
           cambiado_por?: string | null
           created_at?: string
@@ -279,6 +309,7 @@ export type Database = {
           solicitud_id: string
           tecnico_id: string
         }
+        ComputedFields: never
         Insert: {
           calificacion: number
           cliente_id: string
@@ -343,6 +374,7 @@ export type Database = {
           mano_obra_max: number | null
           nombre: string
         }
+        ComputedFields: never
         Insert: {
           activa?: boolean
           descripcion?: string | null
@@ -373,6 +405,7 @@ export type Database = {
           updated_at: string
           zona_id: number
         }
+        ComputedFields: never
         Insert: {
           categoria_id: number
           cliente_id: string
@@ -442,6 +475,7 @@ export type Database = {
           categoria_id: number
           tecnico_id: string
         }
+        ComputedFields: never
         Insert: {
           categoria_id: number
           tecnico_id: string
@@ -467,33 +501,79 @@ export type Database = {
           },
         ]
       }
+      technician_documents: {
+        Row: {
+          created_at: string
+          id: number
+          nombre_archivo: string
+          storage_path: string
+          tecnico_id: string
+          tipo: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: never
+          nombre_archivo: string
+          storage_path: string
+          tecnico_id: string
+          tipo: string
+        }
+        Update: {
+          created_at?: string
+          id?: never
+          nombre_archivo?: string
+          storage_path?: string
+          tecnico_id?: string
+          tipo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "technician_documents_tecnico_id_fkey"
+            columns: ["tecnico_id"]
+            isOneToOne: false
+            referencedRelation: "technician_profiles"
+            referencedColumns: ["profile_id"]
+          },
+        ]
+      }
       technician_profiles: {
         Row: {
           descripcion: string | null
           experiencia_anios: number
+          motivo_rechazo: string | null
           profile_id: string
           promedio_calificacion: number
+          rechazado_at: string | null
           rol: Database["public"]["Enums"]["user_role"]
           total_calificaciones: number
           verificacion: Database["public"]["Enums"]["verification_status"]
+          verificacion_solicitada_at: string | null
         }
+        ComputedFields: never
         Insert: {
           descripcion?: string | null
           experiencia_anios?: number
+          motivo_rechazo?: string | null
           profile_id: string
           promedio_calificacion?: number
+          rechazado_at?: string | null
           rol?: Database["public"]["Enums"]["user_role"]
           total_calificaciones?: number
           verificacion?: Database["public"]["Enums"]["verification_status"]
+          verificacion_solicitada_at?: string | null
         }
         Update: {
           descripcion?: string | null
           experiencia_anios?: number
+          motivo_rechazo?: string | null
           profile_id?: string
           promedio_calificacion?: number
+          rechazado_at?: string | null
           rol?: Database["public"]["Enums"]["user_role"]
           total_calificaciones?: number
           verificacion?: Database["public"]["Enums"]["verification_status"]
+          verificacion_solicitada_at?: string | null
         }
         Relationships: [
           {
@@ -510,6 +590,7 @@ export type Database = {
           tecnico_id: string
           zona_id: number
         }
+        ComputedFields: never
         Insert: {
           tecnico_id: string
           zona_id: number
@@ -542,6 +623,7 @@ export type Database = {
           nombre: string
           zona_padre_id: number | null
         }
+        ComputedFields: never
         Insert: {
           activa?: boolean
           id?: never
@@ -578,6 +660,7 @@ export type Database = {
           total_calificaciones: number | null
           zona_ids: number[] | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_solicitudes: {
@@ -600,6 +683,7 @@ export type Database = {
           zona: string | null
           zona_id: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "service_requests_categoria_id_fkey"
@@ -683,7 +767,7 @@ export type Database = {
           zona_padre: string
         }[]
       }
-      admin_resumen: { Args: never; Returns: Json }
+      admin_resumen: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_set_usuario_activo: {
         Args: { p_activo: boolean; p_usuario: string }
         Returns: undefined
@@ -691,6 +775,7 @@ export type Database = {
       admin_verificar_tecnico: {
         Args: {
           p_estado: Database["public"]["Enums"]["verification_status"]
+          p_motivo?: string
           p_tecnico: string
         }
         Returns: undefined
@@ -707,6 +792,10 @@ export type Database = {
           total_calificaciones: number
         }[]
       }
+      cancelar_solicitudes_tecnico: {
+        Args: { p_tecnico: string }
+        Returns: number
+      }
       cerrar_solicitud: {
         Args: {
           p_justificacion?: string
@@ -717,10 +806,14 @@ export type Database = {
         }
         Returns: string
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       my_role: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["user_role"]
+      }
+      solicitar_verificacion: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
       }
       zone_covers: {
         Args: { p_tecnico: string; p_zona: number }
@@ -862,6 +955,9 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
   public: {
     Enums: {
       request_status: [

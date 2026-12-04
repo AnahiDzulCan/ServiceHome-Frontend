@@ -1,41 +1,81 @@
-import { Routes, Route } from 'react-router-dom';
-import Login from '../pages/public/Login.tsx';
-import RoleSelection from '../pages/public/RoleSelection.tsx';
-import PanelLayout from '../layouts/PanelLayout.tsx';
-import ClientHome from '../pages/client/ClientHome.tsx';
+import { lazy, Suspense } from 'react';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import PageLoader from '../components/ui/PageLoader';
+import SignOutButton from '../features/auth/SignOutButton';
+import PanelLayout from '../layouts/PanelLayout';
+import ComingSoon from '../pages/common/ComingSoon';
+import { PublicOnly, RequireRole, RequireVerifiedTechnician, RootRedirect } from './guards';
 
+// Cada página se descarga solo cuando se visita
+const Login = lazy(() => import('../pages/public/Login'));
+const RoleSelection = lazy(() => import('../pages/public/RoleSelection'));
+const PublicComingSoon = lazy(() => import('../pages/public/PublicComingSoon'));
+const NotFound = lazy(() => import('../pages/common/NotFound'));
+const ClientHome = lazy(() => import('../pages/client/ClientHome'));
+
+// Rutas según docs/flows.md. ComingSoon marca las pantallas que aún no se construyen.
 export default function AppRouter() {
   return (
-    <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route path="/seleccionRol" element={<RoleSelection />} />
-      <Route
-        path="/cliente/inicio"
-        element={
-          <PanelLayout role="cliente" user={{ nombre: 'Anahí', apellidos: 'Dzul' }}>
-            <ClientHome name="Anahí" />
-          </PanelLayout>
-        }
-      />
-      <Route
-        path="/cliente/*"
-        element={
-          <PanelLayout role="cliente" user={{ nombre: 'Anahí', apellidos: 'Dzul' }}>
-            <h2>Panel de cliente</h2>
-          </PanelLayout>
-        }
-      />
-      <Route
-        path="/tecnico/*"
-        element={
-          <PanelLayout
-            role="tecnico"
-            user={{ nombre: 'Anahí', apellidos: 'Dzul', calificacion: null }}
-          >
-            <h2>Panel de técnico</h2>
-          </PanelLayout>
-        }
-      />
-    </Routes>
+    <Suspense fallback={<PageLoader />}>
+      <Routes>
+        <Route path="/" element={<RootRedirect />} />
+
+        {/* Público: si ya hay sesión, PublicOnly manda al inicio del rol */}
+        <Route element={<PublicOnly />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/registro" element={<RoleSelection />} />
+          <Route path="/registro/cliente" element={<PublicComingSoon title="Registro de cliente" />} />
+          <Route path="/registro/tecnico" element={<PublicComingSoon title="Registro de técnico" />} />
+          <Route path="/recuperar" element={<PublicComingSoon title="Recuperar contraseña" />} />
+        </Route>
+
+        {/* Cliente */}
+        <Route path="/cliente" element={<RequireRole role="cliente" />}>
+          <Route element={<PanelLayout />}>
+            <Route index element={<Navigate to="inicio" replace />} />
+            <Route path="inicio" element={<ClientHome />} />
+            <Route path="buscar" element={<ComingSoon title="Buscar técnico" />} />
+            <Route path="solicitudes" element={<ComingSoon title="Mis solicitudes" />} />
+            <Route path="solicitudes/:id" element={<ComingSoon title="Detalle de solicitud" />} />
+            <Route path="notificaciones" element={<ComingSoon title="Notificaciones" />} />
+            <Route path="perfil" element={<ComingSoon title="Perfil" extra={<SignOutButton />} />} />
+          </Route>
+        </Route>
+
+        {/* Técnico */}
+        <Route path="/tecnico" element={<RequireRole role="tecnico" />}>
+          <Route element={<PanelLayout />}>
+            <Route index element={<Navigate to="inicio" replace />} />
+            <Route path="verificacion" element={<ComingSoon title="Verificación" />} />
+            <Route path="perfil" element={<ComingSoon title="Perfil" extra={<SignOutButton />} />} />
+            <Route element={<RequireVerifiedTechnician />}>
+              <Route path="inicio" element={<ComingSoon title="Inicio" />} />
+              <Route path="solicitudes" element={<ComingSoon title="Mis solicitudes" />} />
+              <Route path="solicitudes/:id" element={<ComingSoon title="Detalle de solicitud" />} />
+              <Route path="solicitudes/:id/cerrar" element={<ComingSoon title="Cerrar servicio" />} />
+              <Route path="resenas" element={<ComingSoon title="Mis reseñas" />} />
+              <Route path="notificaciones" element={<ComingSoon title="Notificaciones" />} />
+            </Route>
+          </Route>
+        </Route>
+
+        {/* Admin */}
+        <Route path="/admin" element={<RequireRole role="admin" />}>
+          <Route element={<PanelLayout />}>
+            <Route index element={<Navigate to="inicio" replace />} />
+            <Route path="inicio" element={<ComingSoon title="Dashboard" />} />
+            <Route path="verificaciones" element={<ComingSoon title="Verificación de técnicos" />} />
+            <Route path="verificaciones/:id" element={<ComingSoon title="Revisar técnico" />} />
+            <Route path="usuarios" element={<ComingSoon title="Usuarios" />} />
+            <Route path="facturas" element={<ComingSoon title="Facturas excedidas" />} />
+            <Route path="reportes" element={<ComingSoon title="Reportes" />} />
+            <Route path="categorias" element={<ComingSoon title="Categorías" />} />
+            <Route path="zonas" element={<ComingSoon title="Zonas" />} />
+          </Route>
+        </Route>
+
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Suspense>
   );
 }

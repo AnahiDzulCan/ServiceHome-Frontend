@@ -100,7 +100,7 @@ Los títulos de sección usan la clase `.section-title`.
 ## 5. Íconos
 
 - `@ant-design/icons` para la interfaz general (navegación, inputs, botones, encabezados).
-- `lucide-react` solo para ilustrar categorías de servicio (`getCategoryIcon`).
+- `lucide-react` solo para ilustrar categorías de servicio (`renderCategoryIcon`).
 - No agregar otras librerías de íconos.
 
 ## 6. Layout y responsive

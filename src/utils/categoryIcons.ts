@@ -1,4 +1,5 @@
-import { Droplets, Leaf, Wrench, Zap, type LucideIcon } from 'lucide-react';
+import { createElement, type ReactElement } from 'react';
+import { Droplets, Leaf, Wrench, Zap, type LucideIcon, type LucideProps } from 'lucide-react';
 
 const icons: Record<string, LucideIcon> = {
   Plomería: Droplets,
@@ -6,6 +7,7 @@ const icons: Record<string, LucideIcon> = {
   Electricidad: Zap,
 };
 
-export function getCategoryIcon(name: string): LucideIcon {
-  return icons[name] ?? Wrench;
+// Devuelve el ícono ya creado (no el componente) para no declarar componentes durante el render
+export function renderCategoryIcon(name: string, props?: LucideProps): ReactElement {
+  return createElement(icons[name] ?? Wrench, props);
 }

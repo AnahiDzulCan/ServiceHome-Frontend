@@ -2,22 +2,21 @@ import { useState } from 'react';
 import AnnouncementCarousel from '../../components/announcements/AnnouncementCarousel';
 import CategoryCard from '../../components/requests/CategoryCard';
 import RequestModal from '../../components/requests/RequestModal';
+import { useAuth } from '../../features/auth/authContext';
 import { mockAnnouncements } from '../../mocks/announcements';
 import { mockCategories } from '../../mocks/categories';
 import type { Category } from '../../types/catalog';
 import '../../styles/pages/client-home.css';
 
-interface Props {
-  name?: string;
-}
-
-export default function ClientHome({ name = 'Anahí' }: Props) {
+export default function ClientHome() {
+  const { user } = useAuth();
+  const name = user?.profile.nombre;
   const [selected, setSelected] = useState<Category | null>(null);
   const [open, setOpen] = useState(false);
 
   // El saludo va solo en el primer banner
   const items = mockAnnouncements.map((a, i) =>
-    i === 0 ? { ...a, eyebrow: `Hola, ${name}` } : a,
+    i === 0 ? { ...a, eyebrow: name ? `Hola, ${name}` : 'Hola' } : a,
   );
 
   const handleSelect = (category: Category) => {

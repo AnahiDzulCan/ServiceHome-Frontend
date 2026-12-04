@@ -1,21 +1,61 @@
+import type { AuthError } from '@supabase/supabase-js';
 import { supabase } from '../../lib/supabase';
 import type { CurrentUser } from '../../types/user';
+import type { RegisterData } from './types';
 
-// Supabase Auth responde algunos errores en inglés; los traducimos para la UI
+// Supabase Auth responde en inglés; traducimos los errores conocidos por su código
 const authErrors: Record<string, string> = {
-  'Invalid login credentials': 'Correo o contraseña incorrectos',
-  'Email not confirmed': 'Confirma tu correo antes de iniciar sesión',
+  invalid_credentials: 'Correo o contraseña incorrectos',
+  email_not_confirmed: 'Confirma tu correo antes de iniciar sesión',
+  user_already_exists: 'Ya existe una cuenta con este correo',
+  email_exists: 'Ya existe una cuenta con este correo',
+  weak_password: 'La contraseña es muy débil: usa al menos 8 caracteres',
+  same_password: 'La nueva contraseña debe ser distinta a la anterior',
+  over_email_send_rate_limit: 'Se enviaron demasiados correos. Intenta de nuevo más tarde',
+  over_request_rate_limit: 'Demasiados intentos. Espera un momento e intenta de nuevo',
 };
 
-const translate = (msg: string) => authErrors[msg] ?? msg;
+const translate = (error: AuthError) =>
+  (error.code && authErrors[error.code]) || error.message;
 
 export async function signIn(email: string, password: string): Promise<string | null> {
   const { error } = await supabase.auth.signInWithPassword({ email, password });
-  return error ? translate(error.message) : null;
+  return error ? translate(error) : null;
 }
 
 export async function signOut(): Promise<void> {
   await supabase.auth.signOut();
+}
+
+/**
+ * Registro. El trigger `handle_new_user` crea el perfil con las claves de `data`.
+ * `needsConfirmation`: true si Supabase exige confirmar el correo (no devuelve sesión).
+ */
+export async function signUp(
+  values: RegisterData,
+): Promise<{ error: string | null; needsConfirmation: boolean }> {
+  const { email, password, ...data } = values;
+  const { data: result, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: { data },
+  });
+  if (error) return { error: translate(error), needsConfirmation: false };
+  return { error: null, needsConfirmation: !result.session };
+}
+
+// Envía el correo con el enlace a /restablecer
+export async function sendPasswordReset(email: string): Promise<string | null> {
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${window.location.origin}/restablecer`,
+  });
+  return error ? translate(error) : null;
+}
+
+// Cambia la contraseña del usuario con sesión (la sesión la crea el enlace del correo)
+export async function updatePassword(password: string): Promise<string | null> {
+  const { error } = await supabase.auth.updateUser({ password });
+  return error ? translate(error) : null;
 }
 
 /**

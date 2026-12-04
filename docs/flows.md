@@ -22,7 +22,7 @@ Revisado contra la base el 2026-12-04.
 | `/registro/cliente` | `/cliente/solicitudes` | `/tecnico/solicitudes` | `/admin/verificaciones/:id` |
 | `/registro/tecnico` | `/cliente/solicitudes/:id` | `/tecnico/solicitudes/:id` | `/admin/usuarios` |
 | `/recuperar` | `/cliente/notificaciones` | `/tecnico/solicitudes/:id/cerrar` | `/admin/facturas` |
-| | `/cliente/perfil` | `/tecnico/resenas` | `/admin/reportes` |
+| `/restablecer` | `/cliente/perfil` | `/tecnico/resenas` | `/admin/reportes` |
 | | | `/tecnico/notificaciones` | `/admin/categorias` |
 | | | `/tecnico/perfil` | `/admin/zonas` |
 
@@ -43,7 +43,20 @@ Menú (`navItems`): usar "Mis solicitudes" en cliente y técnico (mismo término
 ```
 
 - El rol **no** se elige al iniciar sesión: lo devuelve `my_role()`. La selección de rol existe solo en el registro.
-- `zones` y `service_categories` son legibles sin sesión: el registro puede listarlas.
+- `zones` y `service_categories` son legibles sin sesión: el registro puede listarlas (zona con `TreeSelect`).
+- Teléfono: **obligatorio para técnico**, opcional para cliente. Se valida con la misma regex del trigger, porque si no cumple la base lo descarta sin avisar.
+- Contraseña: mínimo 8 (igual que *Minimum password length* en Supabase Auth).
+- Tras `signUp`: si hay sesión ("Confirm email" desactivado) el usuario entra directo a su inicio; si no, se muestra "Revisa tu correo".
+
+```
+/recuperar ──► resetPasswordForEmail(email, { redirectTo: <origen>/restablecer })
+                └─ siempre "Si existe una cuenta… recibirás un enlace" (no revela correos)
+/restablecer ──► el enlace crea una sesión temporal ──► updateUser({ password }) ──► /
+                 sin sesión (enlace vencido o usado) → "Pedir otro enlace"
+```
+
+- `/restablecer` va **fuera** de `PublicOnly`: con la sesión del enlace, ese guard mandaría al usuario a su inicio antes de cambiar la contraseña.
+- En Supabase: *Site URL* y *Redirect URLs* deben incluir el origen de la app (`http://localhost:5173/**` en desarrollo; agregar el dominio de producción al publicar).
 
 ## 4. Cliente
 

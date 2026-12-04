@@ -4,7 +4,7 @@ import '../../styles/components/auth-card.css';
 interface Props {
   icon: ReactNode;
   title: string;
-  subtitle: string;
+  subtitle?: string;
   footer?: ReactNode;
   maxWidth?: number;
   children?: ReactNode;
@@ -23,7 +23,7 @@ export default function AuthCard({
       <section className="auth-card fade-in" style={{ maxWidth }}>
         <div className="auth-icon">{icon}</div>
         <h1 className="auth-title">{title}</h1>
-        <p className="auth-subtitle">{subtitle}</p>
+        {subtitle && <p className="auth-subtitle">{subtitle}</p>}
         {children}
         {footer && <p className="auth-footer">{footer}</p>}
       </section>

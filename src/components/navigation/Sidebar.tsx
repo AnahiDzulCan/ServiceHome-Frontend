@@ -7,9 +7,10 @@ interface Props {
   activeKey: string;
   onSelect: (key: string) => void;
   user: { initials: string; name: string; detail: string; showStar?: boolean };
+  onSignOut: () => void;
 }
 
-export default function Sidebar({ items, activeKey, onSelect, user }: Props) {
+export default function Sidebar({ items, activeKey, onSelect, user, onSignOut }: Props) {
   return (
     <aside className="sidebar">
       <div className="sidebar-brand">
@@ -32,7 +33,7 @@ export default function Sidebar({ items, activeKey, onSelect, user }: Props) {
         ))}
       </nav>
 
-      <UserCard {...user} />
+      <UserCard {...user} onSignOut={onSignOut} />
     </aside>
   );
 }

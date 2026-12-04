@@ -1,6 +1,6 @@
-import { LoginOutlined, ToolOutlined, UserOutlined } from '@ant-design/icons';
+import { ToolOutlined, UserAddOutlined, UserOutlined } from '@ant-design/icons';
 import type { ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import AuthCard from '../../components/ui/AuthCard.tsx';
 import '../../styles/pages/role-selection.css';
 
@@ -11,19 +11,25 @@ interface RoleOption {
 }
 
 const options: RoleOption[] = [
-  { label: 'Cliente', icon: <UserOutlined />, to: '/cliente/inicio' },
-  { label: 'Técnico', icon: <ToolOutlined />, to: '/tecnico/inicio' },
+  { label: 'Cliente', icon: <UserOutlined />, to: '/registro/cliente' },
+  { label: 'Técnico', icon: <ToolOutlined />, to: '/registro/tecnico' },
 ];
 
+// /registro: el usuario elige cómo quiere registrarse (el rol queda fijo en la base)
 export default function RoleSelection() {
   const navigate = useNavigate();
 
   return (
     <AuthCard
-      icon={<LoginOutlined />}
-      title="Elige tu rol"
-      subtitle="Selecciona cómo deseas ingresar"
+      icon={<UserAddOutlined />}
+      title="Crea tu cuenta"
+      subtitle="¿Cómo quieres usar ServiceHome?"
       maxWidth={560}
+      footer={
+        <>
+          ¿Ya tienes cuenta? <Link to="/login">Inicia sesión</Link>
+        </>
+      }
     >
       <div className="role-selection-options">
         {options.map((o) => (

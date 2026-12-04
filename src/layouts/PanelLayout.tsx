@@ -1,46 +1,53 @@
-import { useState, type ReactNode } from 'react';
+import { Suspense } from 'react';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import BottomNav from '../components/navigation/BottomNav';
 import Sidebar from '../components/navigation/Sidebar';
+import PageLoader from '../components/ui/PageLoader';
+import { useAuth } from '../features/auth/authContext';
 import { fullName, initials } from '../utils/format';
-import { navItems, roleLabel } from '../utils/navigation';
-import type { Role } from '../types/user';
+import { getNavItems, roleLabel } from '../utils/navigation';
 import '../styles/components/navigation.css';
 
-interface Props {
-  role: Role;
-  user: { nombre: string; apellidos: string; calificacion?: number | null };
-  activeKey?: string;
-  onNavigate?: (key: string) => void;
-  children: ReactNode;
-}
+// Layout de las pantallas con sesión. Los guards de rutas garantizan que `user` existe.
+export default function PanelLayout() {
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
 
-export default function PanelLayout({ role, user, activeKey, onNavigate, children }: Props) {
-  const items = navItems[role];
-  const [localKey, setLocalKey] = useState(items[0].key);
+  if (!user) return null;
 
-  const current = activeKey ?? localKey;
-  const select = (key: string) => {
-    setLocalKey(key);
-    onNavigate?.(key);
-  };
+  const items = getNavItems(user);
+  // Activo también en subrutas: /cliente/solicitudes/123 marca "Mis solicitudes"
+  const activeKey =
+    items.find((i) => pathname === i.key || pathname.startsWith(`${i.key}/`))?.key ?? '';
 
-  const isTechnician = role === 'tecnico';
-  const detail = isTechnician
-    ? user.calificacion != null
-      ? user.calificacion.toFixed(1)
+  const { technician } = user;
+  const detail = technician
+    ? technician.total_calificaciones > 0
+      ? technician.promedio_calificacion.toFixed(1)
       : 'Sin calificación'
-    : roleLabel[role];
+    : roleLabel[user.role];
 
   return (
     <div className="app-shell">
       <Sidebar
         items={items}
-        activeKey={current}
-        onSelect={select}
-        user={{ initials: initials(user), name: fullName(user), detail, showStar: isTechnician }}
+        activeKey={activeKey}
+        onSelect={navigate}
+        user={{
+          initials: initials(user.profile),
+          name: fullName(user.profile),
+          detail,
+          showStar: technician !== null && technician.total_calificaciones > 0,
+        }}
+        onSignOut={() => void signOut()}
       />
-      <main className="app-main">{children}</main>
-      <BottomNav items={items} activeKey={current} onSelect={select} />
+      <main className="app-main">
+        <Suspense fallback={<PageLoader inline />}>
+          <Outlet />
+        </Suspense>
+      </main>
+      <BottomNav items={items} activeKey={activeKey} onSelect={navigate} />
     </div>
   );
 }

@@ -191,3 +191,26 @@
 .user-card-star {
   color: var(--color-star);
 }
+
+.user-card-sign-out {
+  flex-shrink: 0;
+  margin-left: auto;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  font-size: 16px;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.user-card-sign-out:hover,
+.user-card-sign-out:focus-visible {
+  background: var(--color-primary-hover);
+  color: var(--color-primary);
+  outline: none;
+}

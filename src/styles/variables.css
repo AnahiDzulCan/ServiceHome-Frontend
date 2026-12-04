@@ -1,7 +1,37 @@
-:root {   
-    --color-primary: #2f6bff;   
-    --color-bg: #f5f7fb;   
-    --color-text: #1f2937;   
-    --color-muted: #6b7280;   
-    --color-border: #e5e7eb; }
-    
+/* Tokens de diseño. Ver docs/ui-style.md. Si cambias un color aquí, actualiza también el theme de antd en main.tsx */
+:root {
+  /* Color */
+  --color-primary: #2f6bff;
+  --color-primary-dark: #2459e6;     /* final de degradados azules */
+  --color-primary-soft: #e8efff;     /* fondo de íconos, ítem activo */
+  --color-on-primary: #ffffff;       /* texto e íconos sobre fondo azul */
+  --color-primary-hover: #f1f4fc;    /* hover de ítems de lista/menú */
+  --color-bg: #f5f7fb;               /* fondo de la app */
+  --color-surface: #ffffff;          /* tarjetas, barras */
+  --color-surface-soft: #f6f8ff;     /* modales, sidebar */
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-star: #f5a623;
+
+  /* Banners (solo AnnouncementCarousel; el azul usa primary → primary-dark) */
+  --banner-indigo-start: #5b5bf0;
+  --banner-indigo-end: #3f3fd1;
+  --banner-green-start: #12a67a;
+  --banner-green-end: #0c8461;
+
+  /* Radios */
+  --radius-sm: 12px;   /* ítems de menú, íconos chicos */
+  --radius-md: 16px;   /* inputs, tarjetas chicas, íconos medianos */
+  --radius-lg: 24px;   /* tarjetas */
+  --radius-xl: 28px;   /* tarjeta de auth, modales, banners */
+
+  /* Sombras */
+  --shadow-sm: 0 4px 16px rgba(40, 70, 140, 0.06);
+  --shadow-md: 0 6px 24px rgba(40, 70, 140, 0.08);
+  --shadow-lg: 0 10px 40px rgba(40, 70, 140, 0.10);
+  --shadow-hover: 0 10px 28px rgba(47, 107, 255, 0.18);
+
+  /* Movimiento */
+  --transition: 0.2s ease;
+}

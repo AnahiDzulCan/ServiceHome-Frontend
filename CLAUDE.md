@@ -175,7 +175,7 @@ El cliente **no** puede ver el teléfono/dirección del técnico vía `profiles`
 - **Técnico**: Verificación (subir documentos con `Upload`, ver estado y motivo de rechazo, enviar a revisión) · Perfil (descripción y experiencia; especialidades y zonas solo lectura) · Bandeja de solicitudes (aceptar / rechazar / iniciar) · Cerrar servicio (formulario de factura con `Form.List` para materiales) · Mis reseñas · Notificaciones.
 - **Admin**: Dashboard (resumen + reportes) · Verificación de técnicos (ver documentos, asignar especialidades y zonas, verificar o rechazar con motivo) · Usuarios (activar/desactivar, con aviso de que se cancelan las solicitudes abiertas del técnico) · Facturas excedidas · Categorías · Zonas (árbol).
 
-Rutas protegidas por sesión y por rol. Layout con `Layout` + `Menu` lateral según rol.
+Rutas protegidas por sesión y por rol. Navegación propia vía `PanelLayout` (Sidebar en escritorio, BottomNav en móvil) según rol.
 
 ## Convenciones
 
@@ -184,3 +184,7 @@ Rutas protegidas por sesión y por rol. Layout con `Layout` + `Menu` lateral seg
 - Tipos con los helpers generados: `Tables<'v_solicitudes'>`, `TablesInsert<'service_requests'>`, `Enums<'request_status'>`.
 - Textos de la UI en español (México). Moneda MXN con `Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' })`.
 - Siempre manejar `{ data, error }` de supabase-js; nunca asumir que `data` existe.
+
+## Estilo visual
+
+Reglas de UI, tokens y patrones: @docs/ui-style.md

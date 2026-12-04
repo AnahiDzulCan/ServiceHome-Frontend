@@ -1,0 +1,119 @@
+# Flujos y rutas — ServiceHome
+
+Fuente de verdad: la base de Supabase (ver `CLAUDE.md`). El estilo visual sale de los mockups y de `docs/ui-style.md`; el **orden de las pantallas** sale de lo que la base exige.
+Revisado contra la base el 2026-12-04.
+
+## 1. Convención de rutas
+
+- URL en **español**, **kebab-case**, sin acentos ni ñ (`/cliente/mis-solicitudes` ✗ → `/cliente/solicitudes` ✓; `/tecnico/resenas`).
+- Prefijo por rol: `/cliente/…`, `/tecnico/…`, `/admin/…`. Cada grupo se protege con `my_role()`.
+- El detalle de un registro va en la URL (`/cliente/solicitudes/:id`), no solo en un modal: se puede recargar, compartir y abrir desde una notificación.
+- Filtros de búsqueda como query params (`/cliente/buscar?categoria=1&zona=3`).
+- `/` redirige: sin sesión → `/login`; con sesión → `/<rol>/inicio`.
+- Ruta de otro rol → redirige al inicio del rol propio. Ruta inexistente → página 404 con "Volver al inicio".
+- Las páginas se cargan con `lazy()` por grupo de rol.
+
+## 2. Mapa de rutas
+
+| Público | Cliente | Técnico | Admin |
+|---|---|---|---|
+| `/login` | `/cliente/inicio` | `/tecnico/inicio` | `/admin/inicio` |
+| `/registro` | `/cliente/buscar` | `/tecnico/verificacion` | `/admin/verificaciones` |
+| `/registro/cliente` | `/cliente/solicitudes` | `/tecnico/solicitudes` | `/admin/verificaciones/:id` |
+| `/registro/tecnico` | `/cliente/solicitudes/:id` | `/tecnico/solicitudes/:id` | `/admin/usuarios` |
+| `/recuperar` | `/cliente/notificaciones` | `/tecnico/solicitudes/:id/cerrar` | `/admin/facturas` |
+| | `/cliente/perfil` | `/tecnico/resenas` | `/admin/reportes` |
+| | | `/tecnico/notificaciones` | `/admin/categorias` |
+| | | `/tecnico/perfil` | `/admin/zonas` |
+
+Menú (`navItems`): usar "Mis solicitudes" en cliente y técnico (mismo término que la base).
+
+## 3. Público
+
+```
+/login ──► rpc('my_role') ──► cliente → /cliente/inicio
+                            tecnico → /tecnico/inicio o /tecnico/verificacion (ver §5)
+                            admin   → /admin/inicio
+                            null    → aviso "cuenta desactivada" + signOut
+
+/registro ──► [Cliente] [Técnico]          (diseño de tarjetas de RoleSelection)
+   ├─ /registro/cliente → nombre, apellidos, teléfono, dirección, zona (opcional)
+   └─ /registro/tecnico → lo mismo + años de experiencia (0–60)
+        └─ signUp({ options: { data } }) → trigger handle_new_user crea el perfil
+```
+
+- El rol **no** se elige al iniciar sesión: lo devuelve `my_role()`. La selección de rol existe solo en el registro.
+- `zones` y `service_categories` son legibles sin sesión: el registro puede listarlas.
+
+## 4. Cliente
+
+```
+/cliente/inicio   (banners + grid de categorías)
+   │ toca una categoría
+   ▼
+/cliente/buscar?categoria=:id&zona=:id
+   • Zona precargada con profiles.zona_id; si es null, el cliente la elige aquí
+   • rpc('buscar_tecnicos', { p_categoria, p_zona }) → tarjetas de técnico:
+     avatar con iniciales · nombre · ★ promedio (total) · años de experiencia · descripción
+   • Sin resultados → Empty "Aún no hay técnicos para esta categoría en tu zona"
+   │ elige un técnico
+   ▼
+RequestModal "Solicitar <categoría> con <técnico>"
+   • Dirección: precargada con profiles.direccion; 5–250 caracteres
+   • Fecha + hora → fecha_programada (timestamptz, debe ser futura)
+   • "Describe el problema": OBLIGATORIO, 10–2000 caracteres
+   • insert service_requests { cliente_id, tecnico_id, categoria_id, zona_id, descripcion,
+     direccion_servicio, fecha_programada } → errores de la base con message.error
+   ▼
+/cliente/solicitudes/:id
+```
+
+Por qué este orden: en `service_requests`, `tecnico_id` y `zona_id` son NOT NULL y el trigger `validate_new_request` exige que el técnico esté verificado y activo, ofrezca la categoría y cubra la zona (`zone_covers`).
+
+**Mis solicitudes** (`v_solicitudes`): lista con filtro por estado y `Tag`. Detalle:
+- Historial (`request_status_history`) como `Timeline`.
+- **Cancelar** solo en `pendiente` / `aceptado`, con confirmación.
+- Teléfono/dirección del técnico solo en `aceptado` / `en_proceso` / `finalizado` (RLS).
+- En `finalizado`: factura (`invoices` + `invoice_items`) y **Calificar** (1–5 + comentario ≤1000) si aún no hay reseña.
+
+## 5. Técnico
+
+Pantalla según `technician_profiles.verificacion`:
+
+| Estado | Destino | Muestra |
+|---|---|---|
+| `pendiente`, `verificacion_solicitada_at` null | `/tecnico/verificacion` | "Sube tus documentos y envía a revisión" |
+| `pendiente`, con fecha | `/tecnico/verificacion` | "En revisión", sin acciones |
+| `rechazado` | `/tecnico/verificacion` | `motivo_rechazo` + pedir documentos nuevos |
+| `verificado` | `/tecnico/inicio` | acceso normal |
+
+- Sin verificar, el menú muestra solo **Verificación** y **Perfil**.
+- Verificación: `Upload` → Storage `documentos-tecnicos/<uid>/<uuid>.<ext>` → insert `technician_documents` → "Enviar a revisión" (`solicitar_verificacion`).
+- **Bandeja** `/tecnico/solicitudes`: pestañas Pendientes · Aceptadas · En proceso · Historial.
+  - `pendiente` → Aceptar / Rechazar (confirmación)
+  - `aceptado` → Iniciar
+  - `en_proceso` → **Cerrar servicio** → `/tecnico/solicitudes/:id/cerrar`: mano de obra (mostrar `mano_obra_max`; si se excede, justificación ≥10), materiales con `Form.List` (máx. 50), notas → `rpc('cerrar_solicitud')`.
+- **Inicio**: calificación, solicitudes pendientes y del día.
+- **Perfil**: descripción y experiencia editables; especialidades y zonas solo lectura.
+
+## 6. Admin
+
+Dashboard (`admin_resumen` + reportes) · **Verificaciones** (bandeja: `pendiente` con `verificacion_solicitada_at`; detalle con documentos vía `createSignedUrl`, asignar especialidades y zonas, verificar o rechazar con motivo 10–500) · Usuarios (activar/desactivar con aviso de cancelación) · Facturas excedidas · Categorías · Zonas (`Tree`).
+
+## 7. Común
+
+- **Notificaciones**: campana con contador de `leida = false`. Al tocar una: `update({ leida: true })` y navegar a `/<rol>/solicitudes/:solicitud_id`.
+- Perfil: solo columnas permitidas (`nombre`, `apellidos`, `telefono`, `direccion`, `zona_id`).
+
+## 8. Orden de construcción
+
+La base empieza vacía: para probar el flujo del cliente hace falta un técnico verificado, y eso requiere un admin.
+
+1. Rutas base: `/`, protección por sesión/rol, 404, `lazy()`.
+2. Auth: login con `my_role()`, registro cliente/técnico, recuperar contraseña.
+3. Admin: cuenta admin por SQL; verificaciones (asignar categorías/zonas).
+4. Técnico: verificación con documentos; bandeja; cerrar servicio.
+5. Cliente: buscar técnico → solicitar → mis solicitudes → calificar.
+6. Notificaciones, perfiles, reportes.
+
+Alternativa para probar antes: un seed de datos de prueba como migración revisada.

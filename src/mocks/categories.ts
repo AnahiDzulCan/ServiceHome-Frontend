@@ -1,4 +1,4 @@
-import type { Category } from '../types/catalog';
+import type { Category } from '../features/catalog/types';
 
 export const mockCategories: Category[] = [
   { id: 1, nombre: 'Plomería', descripcion: 'Reparación de fugas y tuberías', activa: true, mano_obra_max: null },

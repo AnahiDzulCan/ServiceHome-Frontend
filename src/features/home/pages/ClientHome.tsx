@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import AnnouncementCarousel from '../../components/announcements/AnnouncementCarousel';
-import CategoryCard from '../../components/requests/CategoryCard';
-import RequestModal from '../../components/requests/RequestModal';
-import { useAuth } from '../../features/auth/authContext';
-import { mockAnnouncements } from '../../mocks/announcements';
-import { mockCategories } from '../../mocks/categories';
-import type { Category } from '../../types/catalog';
-import '../../styles/pages/client-home.css';
+import AnnouncementCarousel from '../../announcements/components/AnnouncementCarousel';
+import CategoryCard from '../../catalog/components/CategoryCard';
+import RequestModal from '../../requests/components/RequestModal';
+import { useAuth } from '../../auth/hooks';
+import { mockAnnouncements } from '../../../mocks/announcements';
+import { mockCategories } from '../../../mocks/categories';
+import type { Category } from '../../catalog/types';
+import '../../../styles/pages/client-home.css';
 
 export default function ClientHome() {
   const { user } = useAuth();

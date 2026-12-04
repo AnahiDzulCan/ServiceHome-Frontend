@@ -3,7 +3,7 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import BottomNav from '../components/navigation/BottomNav';
 import Sidebar from '../components/navigation/Sidebar';
 import PageLoader from '../components/ui/PageLoader';
-import { useAuth } from '../features/auth/authContext';
+import { useAuth } from '../features/auth/hooks';
 import { fullName, initials } from '../utils/format';
 import { getNavItems, roleLabel } from '../utils/navigation';
 import '../styles/components/navigation.css';

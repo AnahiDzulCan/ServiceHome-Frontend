@@ -1,6 +1,6 @@
 import { ToolOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
-import AuthCard from '../../components/ui/AuthCard';
+import AuthCard from '../../../components/ui/AuthCard';
 
 interface Props {
   title: string;

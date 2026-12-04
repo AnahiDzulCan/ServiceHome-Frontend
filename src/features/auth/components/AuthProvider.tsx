@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { message } from 'antd';
 import type { Session } from '@supabase/supabase-js';
-import { supabase } from '../../lib/supabase';
-import type { CurrentUser } from '../../types/user';
-import { fetchCurrentUser, signOut } from './api';
-import { AuthContext, type AuthState } from './authContext';
+import { supabase } from '../../../lib/supabase';
+import type { CurrentUser } from '../../../types/user';
+import { fetchCurrentUser, signOut } from '../api';
+import { AuthContext, type AuthState } from '../hooks';
 
 export default function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);

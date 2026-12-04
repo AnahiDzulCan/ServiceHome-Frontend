@@ -1,17 +1,17 @@
 import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import PageLoader from '../components/ui/PageLoader';
-import SignOutButton from '../features/auth/SignOutButton';
+import SignOutButton from '../features/auth/components/SignOutButton';
 import PanelLayout from '../layouts/PanelLayout';
-import ComingSoon from '../pages/common/ComingSoon';
+import ComingSoon from '../components/common/ComingSoon';
 import { PublicOnly, RequireRole, RequireVerifiedTechnician, RootRedirect } from './guards';
 
 // Cada página se descarga solo cuando se visita
-const Login = lazy(() => import('../pages/public/Login'));
-const RoleSelection = lazy(() => import('../pages/public/RoleSelection'));
-const PublicComingSoon = lazy(() => import('../pages/public/PublicComingSoon'));
-const NotFound = lazy(() => import('../pages/common/NotFound'));
-const ClientHome = lazy(() => import('../pages/client/ClientHome'));
+const Login = lazy(() => import('../features/auth/pages/Login'));
+const RoleSelection = lazy(() => import('../features/auth/pages/RoleSelection'));
+const PublicComingSoon = lazy(() => import('../features/auth/pages/PublicComingSoon'));
+const NotFound = lazy(() => import('../components/common/NotFound'));
+const ClientHome = lazy(() => import('../features/home/pages/ClientHome'));
 
 // Rutas según docs/flows.md. ComingSoon marca las pantallas que aún no se construyen.
 export default function AppRouter() {

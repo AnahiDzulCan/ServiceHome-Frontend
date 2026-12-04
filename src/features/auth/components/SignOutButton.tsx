@@ -1,6 +1,6 @@
 import { Button } from 'antd';
 import { LogoutOutlined } from '@ant-design/icons';
-import { useAuth } from './authContext';
+import { useAuth } from '../hooks';
 
 export default function SignOutButton() {
   const { signOut } = useAuth();

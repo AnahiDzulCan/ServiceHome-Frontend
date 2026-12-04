@@ -1,6 +1,6 @@
-import type { Category } from '../../types/catalog';
-import { renderCategoryIcon } from '../../utils/categoryIcons';
-import '../../styles/components/category-card.css';
+import type { Category } from '../types';
+import { renderCategoryIcon } from '../categoryIcons';
+import '../../../styles/components/category-card.css';
 
 interface Props {
   category: Category;

@@ -188,3 +188,7 @@ Rutas protegidas por sesión y por rol. Navegación propia vía `PanelLayout` (S
 ## Estilo visual
 
 Reglas de UI, tokens y patrones: @docs/ui-style.md
+
+## Flujos y rutas
+
+Flujo por rol, mapa de rutas y orden de construcción: @docs/flows.md

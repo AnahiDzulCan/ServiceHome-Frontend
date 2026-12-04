@@ -1,11 +1,6 @@
+/* Solo tokens, animaciones y estilos base. Cada componente o página importa su propio CSS. */
 @import './variables.css';
 @import './animations.css';
-@import './pages/Login.css';
-@import './pages/role-selection.css';
-@import './components/navigation.css';
-@import './components/announcements.css';
-@import './components/request-modal.css';
-@import './pages/client-home.css';
 
 body {
   margin: 0;

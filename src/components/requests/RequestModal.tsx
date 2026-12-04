@@ -1,6 +1,7 @@
 import { Button, Form, Input, Modal, message } from 'antd';
 import type { Category } from '../../types/catalog';
 import { toDateInput } from '../../utils/format';
+import '../../styles/components/form.css';
 import '../../styles/components/request-modal.css';
 
 interface RequestValues {
@@ -44,7 +45,7 @@ export default function RequestModal({ category, open, onClose }: Props) {
     >
       <Form<RequestValues>
         form={form}
-        className="auth-form request-form"
+        className="app-form request-form"
         layout="vertical"
         requiredMark={false}
         initialValues={{ fecha: toDateInput(1), hora: '10:00' }}

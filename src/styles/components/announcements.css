@@ -1,7 +1,7 @@
 .announcement-carousel {
   overflow: hidden;
-  border-radius: 28px;
-  box-shadow: 0 10px 40px rgba(40, 70, 140, 0.12);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
 }
 
 /* ===== Banner (móvil primero) ===== */
@@ -12,12 +12,12 @@
   min-height: 300px;
   padding: 28px 24px 48px;
   overflow: hidden;
-  color: #fff;
+  color: var(--color-on-primary);
 }
 
-.banner-blue   { background: linear-gradient(120deg, #2f6bff 0%, #2459e6 100%); }
-.banner-indigo { background: linear-gradient(120deg, #5b5bf0 0%, #3f3fd1 100%); }
-.banner-green  { background: linear-gradient(120deg, #12a67a 0%, #0c8461 100%); }
+.banner-blue   { background: linear-gradient(120deg, var(--color-primary) 0%, var(--color-primary-dark) 100%); }
+.banner-indigo { background: linear-gradient(120deg, var(--banner-indigo-start) 0%, var(--banner-indigo-end) 100%); }
+.banner-green  { background: linear-gradient(120deg, var(--banner-green-start) 0%, var(--banner-green-end) 100%); }
 
 .banner-image {
   position: absolute;
@@ -35,9 +35,9 @@
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(47, 107, 255, 0.96) 0%,
-    rgba(47, 107, 255, 0.8) 55%,
-    rgba(47, 107, 255, 0.25) 100%
+    color-mix(in srgb, var(--color-primary) 96%, transparent) 0%,
+    color-mix(in srgb, var(--color-primary) 80%, transparent) 55%,
+    color-mix(in srgb, var(--color-primary) 25%, transparent) 100%
   );
 }
 
@@ -58,7 +58,7 @@
   font-size: clamp(28px, 6vw, 44px);
   font-weight: 700;
   line-height: 1.1;
-  color: #fff;
+  color: var(--color-on-primary);
 }
 
 .banner-text {
@@ -90,6 +90,7 @@
     right: 0;
     width: 58%;
     object-position: center;
+    /* En una máscara solo importa la opacidad: #000 = visible, no es un color de marca */
     -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%);
     mask-image: linear-gradient(to right, transparent 0%, #000 38%);
   }

@@ -58,7 +58,7 @@ Si cambia un token CSS, se cambia también aquí.
 
 - **antd** para todo lo funcional: `Form`, `Input`, `Select`, `Table`, `Modal`, `Tag`, `Upload`, `message`, `Empty`, `Skeleton`, `Spin`, `Descriptions`.
 - **CSS propio** solo para piezas de marca: navegación, banners, tarjetas de categoría y tarjeta de auth.
-- No sobrescribir clases `.ant-*` de forma global. Si hace falta ajustar antd, se hace bajo una clase contenedora propia (p. ej. `.auth-form .ant-input-affix-wrapper`).
+- No sobrescribir clases `.ant-*` de forma global. Si hace falta ajustar antd, se hace bajo una clase contenedora propia (p. ej. `.app-form .ant-input-affix-wrapper`).
 - Antes de hacer un componente nuevo, revisar si antd ya lo tiene.
 
 ## 4. Patrones visuales
@@ -88,7 +88,7 @@ Si se puede hacer clic, es un `<button type="button">` con hover y `:focus-visib
 Los títulos de sección usan la clase `.section-title`.
 
 **Formularios**:
-- `<Form layout="vertical" requiredMark={false}>` e inputs con `size="large"`.
+- `<Form className="app-form" layout="vertical" requiredMark={false}>` e inputs con `size="large"`. El componente importa `src/styles/components/form.css`; los ajustes propios de un formulario van en una segunda clase (p. ej. `app-form request-form`).
 - Al final, un único botón principal: `<Button type="primary" htmlType="submit" size="large" block>`, con `loading` mientras se envía.
 - Las reglas de validación repiten los límites de la base (mín./máx. de caracteres) con mensajes en español.
 - Campos opcionales: escribir "(opcional)" en el label.
@@ -125,7 +125,7 @@ Los títulos de sección usan la clase `.section-title`.
 - Todo en **inglés**: componentes, props, tipos, funciones, archivos y clases CSS. Los textos visibles van en español (México).
 - **Excepción:** los campos que vienen de la base conservan su nombre en español tal como están en `src/types/supabase.ts` (`nombre`, `apellidos`, `activa`, `categoria_id`, `estado`…), igual que los valores de enums (`pendiente`, `en_proceso`) y los parámetros RPC (`p_solicitud`). No se renombran ni se mapean a inglés.
 - Componentes en PascalCase (`CategoryCard.tsx`) con props en camelCase en inglés (`title`, `icon`, `maxWidth`).
-- Un archivo CSS por componente o página en `src/styles/components/` o `src/styles/pages/`, en kebab-case (`category-card.css`). **Solo** lo importa su componente. `global.css` importa únicamente `variables.css`, `animations.css` y los estilos base.
+- Un archivo CSS por componente o página en `src/styles/components/` o `src/styles/pages/`, en kebab-case (`category-card.css`). **Solo** lo importa su componente. Los estilos compartidos (como `form.css`) los importa cada componente que los usa: nunca depender de que otro componente ya cargó un CSS. `global.css` importa únicamente `variables.css`, `animations.css` y los estilos base.
 - Clases en kebab-case con el nombre del componente como prefijo: `.category-card`, `.category-card-icon`. Modificadores de estado con `.is-*` (`.is-active`).
 - No usar `style={{}}` en línea, salvo valores dinámicos que vengan de props.
 - Animaciones reutilizables (`fade-in`) en `animations.css`.

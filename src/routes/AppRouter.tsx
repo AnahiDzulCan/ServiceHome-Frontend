@@ -1,6 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import Login from '../pages/public/Login.tsx';
-import SeleccionRol from '../pages/public/RoleSelection.tsx';
+import RoleSelection from '../pages/public/RoleSelection.tsx';
 import PanelLayout from '../layouts/PanelLayout.tsx';
 import ClientHome from '../pages/client/ClientHome.tsx';
 
@@ -8,12 +8,12 @@ export default function AppRouter() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
-      <Route path="/seleccionRol" element={<SeleccionRol />} />
+      <Route path="/seleccionRol" element={<RoleSelection />} />
       <Route
         path="/cliente/inicio"
         element={
           <PanelLayout role="cliente" user={{ nombre: 'Anahí', apellidos: 'Dzul' }}>
-            <ClientHome nombre="Anahí" />
+            <ClientHome name="Anahí" />
           </PanelLayout>
         }
       />

@@ -1,43 +1,43 @@
 import { LoginOutlined, ToolOutlined, UserOutlined } from '@ant-design/icons';
 import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import TarjetaAuth from '../../components/ui/AuthCard.tsx';
+import AuthCard from '../../components/ui/AuthCard.tsx';
 import '../../styles/pages/role-selection.css';
 
-interface OpcionRol {
-  etiqueta: string;
-  icono: ReactNode;
-  destino: string;
+interface RoleOption {
+  label: string;
+  icon: ReactNode;
+  to: string;
 }
 
-const opciones: OpcionRol[] = [
-  { etiqueta: 'Cliente', icono: <UserOutlined />, destino: '/cliente/inicio' },
-  { etiqueta: 'Técnico', icono: <ToolOutlined />, destino: '/tecnico/inicio' },
-]
+const options: RoleOption[] = [
+  { label: 'Cliente', icon: <UserOutlined />, to: '/cliente/inicio' },
+  { label: 'Técnico', icon: <ToolOutlined />, to: '/tecnico/inicio' },
+];
 
-export default function SeleccionRol() {
+export default function RoleSelection() {
   const navigate = useNavigate();
 
   return (
-    <TarjetaAuth
-      icono={<LoginOutlined />}
-      titulo="Elige tu rol"
-      subtitulo="Selecciona cómo deseas ingresar"
-      anchoMaximo={560}
+    <AuthCard
+      icon={<LoginOutlined />}
+      title="Elige tu rol"
+      subtitle="Selecciona cómo deseas ingresar"
+      maxWidth={560}
     >
-      <div className="rol-opciones">
-        {opciones.map((o) => (
+      <div className="role-selection-options">
+        {options.map((o) => (
           <button
-            key={o.etiqueta}
+            key={o.label}
             type="button"
-            className="rol-opcion"
-            onClick={() => navigate(o.destino)}
+            className="role-selection-option"
+            onClick={() => navigate(o.to)}
           >
-            <span className="rol-opcion-icono">{o.icono}</span>
-            <span className="rol-opcion-texto">{o.etiqueta}</span>
+            <span className="role-selection-option-icon">{o.icon}</span>
+            <span className="role-selection-option-label">{o.label}</span>
           </button>
         ))}
       </div>
-    </TarjetaAuth>
+    </AuthCard>
   );
 }

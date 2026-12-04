@@ -1,7 +1,7 @@
 .request-modal .ant-modal-content {
   padding: 28px 24px 24px;
-  border-radius: 28px;
-  background: #f6f8ff;
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-soft);
 }
 
 .request-modal .ant-modal-header {
@@ -26,8 +26,8 @@
 
 .request-form .ant-input {
   border-color: var(--color-border);
-  border-radius: 16px;
-  background: #fff;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
 }
 
 .request-form textarea.ant-input {

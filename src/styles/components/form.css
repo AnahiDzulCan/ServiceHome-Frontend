@@ -1,0 +1,31 @@
+/* Estilo compartido de formularios (Login, RequestModal y los que vengan).
+   Uso: <Form className="app-form"> e importar este archivo en el componente. */
+.app-form {
+  text-align: left;
+}
+
+.app-form .ant-form-item-label > label {
+  width: 100%;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.app-form .ant-input-affix-wrapper,
+.app-form .ant-select-selector {
+  border-color: var(--color-border);
+}
+
+.app-form .ant-input-affix-wrapper {
+  height: 50px;
+}
+
+.app-form .ant-input-affix-wrapper .anticon {
+  color: var(--color-muted);
+}
+
+.app-form .ant-btn-primary {
+  height: 52px;
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 500;
+}

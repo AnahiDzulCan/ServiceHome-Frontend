@@ -1,6 +1,6 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import PageLoader from '../components/ui/PageLoader';
-import { useAuth } from '../features/auth/authContext';
+import { useAuth } from '../features/auth/hooks';
 import type { Role } from '../types/user';
 import { homePath } from './paths';
 

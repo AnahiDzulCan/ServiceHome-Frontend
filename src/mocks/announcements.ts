@@ -1,5 +1,5 @@
 import electricianImg from '../assets/images/banner-electrician.png';
-import type { Announcement } from '../types/announcement';
+import type { Announcement } from '../features/announcements/types';
 
 export const mockAnnouncements: Announcement[] = [
   {

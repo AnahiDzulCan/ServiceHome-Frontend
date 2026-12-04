@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { Button, Form, Input, message } from 'antd';
 import { LockOutlined, LoginOutlined, MailOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
-import AuthCard from '../../components/ui/AuthCard';
-import { signIn } from '../../features/auth/api';
-import '../../styles/components/form.css';
-import '../../styles/pages/login.css';
+import AuthCard from '../../../components/ui/AuthCard';
+import { signIn } from '../api';
+import '../../../styles/components/form.css';
+import '../../../styles/pages/login.css';
 
 interface LoginValues {
   email: string;

@@ -1,8 +1,8 @@
 import { Button, Form, Input, Modal, message } from 'antd';
-import type { Category } from '../../types/catalog';
-import { toDateInput } from '../../utils/format';
-import '../../styles/components/form.css';
-import '../../styles/components/request-modal.css';
+import type { Category } from '../../catalog/types';
+import { toDateInput } from '../../../utils/format';
+import '../../../styles/components/form.css';
+import '../../../styles/components/request-modal.css';
 
 interface RequestValues {
   direccion: string;

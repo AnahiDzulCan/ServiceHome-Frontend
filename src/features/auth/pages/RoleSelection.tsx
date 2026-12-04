@@ -1,8 +1,8 @@
 import { ToolOutlined, UserAddOutlined, UserOutlined } from '@ant-design/icons';
 import type { ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import AuthCard from '../../components/ui/AuthCard.tsx';
-import '../../styles/pages/role-selection.css';
+import AuthCard from '../../../components/ui/AuthCard';
+import '../../../styles/pages/role-selection.css';
 
 interface RoleOption {
   label: string;

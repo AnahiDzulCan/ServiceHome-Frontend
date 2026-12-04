@@ -1,6 +1,6 @@
 import { Carousel } from 'antd';
-import type { Announcement } from '../../types/announcement';
-import '../../styles/components/announcements.css';
+import type { Announcement } from '../types';
+import '../../../styles/components/announcements.css';
 
 interface Props {
   items: Announcement[];

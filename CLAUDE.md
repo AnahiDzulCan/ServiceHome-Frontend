@@ -179,8 +179,28 @@ Rutas protegidas por sesión y por rol. Navegación propia vía `PanelLayout` (S
 
 ## Convenciones
 
-- Estructura: `src/lib`, `src/types`, `src/features/<dominio>/` (componentes, hooks y llamadas de ese dominio), `src/routes`, `src/layouts`.
-- Llamadas a Supabase dentro de hooks o servicios por dominio, nunca sueltas en componentes de UI.
+- Estructura:
+  ```
+  src/
+  ├─ lib/          cliente de Supabase
+  ├─ types/        solo tipos globales (supabase.ts generado, user.ts, navigation.ts)
+  ├─ routes/       AppRouter, guards, paths
+  ├─ layouts/      PanelLayout
+  ├─ features/<dominio>/
+  │  ├─ api.ts         llamadas a Supabase del dominio
+  │  ├─ hooks.ts       hooks del dominio (o carpeta hooks/ si crece)
+  │  ├─ types.ts       tipos propios del dominio (opcional)
+  │  ├─ components/    piezas del dominio
+  │  └─ pages/         pantallas que monta el router
+  ├─ components/   UI compartida SIN lógica de negocio ni Supabase (ui/, navigation/, common/)
+  ├─ utils/        funciones puras y configuración de la app (format, navigation)
+  ├─ styles/       tokens y un CSS por componente/página (ver docs/ui-style.md)
+  └─ mocks/        datos de ejemplo temporales; se borran al conectar datos reales
+  ```
+- Dominios: `auth`, `home`, `announcements`, `catalog` (categorías y zonas), `requests`, `verification`, `invoices`, `reviews`, `notifications`, `profile`, `users`, `reports`. Una carpeta se crea cuando su dominio tiene código.
+- Si un componente toca Supabase o pertenece a un solo dominio, va en su feature; `components/` es solo para piezas reutilizables por cualquier feature.
+- Solo los `api.ts` importan `lib/supabase` (excepción: `AuthProvider`, que escucha `onAuthStateChange`). Nunca llamadas a Supabase sueltas en componentes de UI.
+- Una feature puede importar de otra (p. ej. `home` usa `catalog` y `auth/hooks`), pero `components/`, `utils/` y `types/` nunca importan de `features/`.
 - Tipos con los helpers generados: `Tables<'v_solicitudes'>`, `TablesInsert<'service_requests'>`, `Enums<'request_status'>`.
 - Textos de la UI en español (México). Moneda MXN con `Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' })`.
 - Siempre manejar `{ data, error }` de supabase-js; nunca asumir que `data` existe.

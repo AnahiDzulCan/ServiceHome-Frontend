@@ -1,7 +1,7 @@
 # Flujos y rutas — ServiceHome
 
 Fuente de verdad: la base de Supabase (ver `CLAUDE.md`). El estilo visual sale de los mockups y de `docs/ui-style.md`; el **orden de las pantallas** sale de lo que la base exige.
-Revisado contra la base el 2026-12-04.
+Revisado contra la base y el código el 2026-12-05.
 
 ## 1. Convención de rutas
 
@@ -108,7 +108,7 @@ Pantalla según `technician_profiles.verificacion`:
 | `rechazado` | `/tecnico/verificacion` | `motivo_rechazo` + pedir documentos nuevos |
 | `verificado` | `/tecnico/inicio` | acceso normal |
 
-- Sin verificar, el menú muestra solo **Verificación** y **Perfil**.
+- Sin verificar, el menú muestra solo **Verificación**, **Notificaciones** y **Perfil** (ahí le llega el resultado de su verificación).
 - Verificación: `Upload` → Storage `documentos-tecnicos/<uid>/<uuid>.<ext>` → insert `technician_documents` → "Enviar a revisión" (`solicitar_verificacion`).
   - El orden archivo → registro lo exige la política de insert (el archivo debe existir). Storage no tiene política de DELETE: si el insert falla, el archivo queda huérfano. Para evitarlo se valida antes de subir (tipo, 5 MB, límite de 20); los huérfanos raros se limpian desde el dashboard.
   - Tras un rechazo, "Enviar a revisión" se habilita solo con documentos posteriores a `rechazado_at` (se marcan como "Nuevo").
@@ -145,7 +145,6 @@ Pantalla según `technician_profiles.verificacion`:
 - En ambas, la acción normal es **desactivar** (deja de aparecer en registro, búsqueda y solicitudes nuevas; lo existente no cambia). "Eliminar" solo funciona si nadie la usa: las llaves foráneas de solicitudes, técnicos, perfiles y subzonas lo bloquean (`23503` → mensaje en español).
 - Los íconos de categoría salen de `renderCategoryIcon` por nombre; una categoría nueva usa el ícono genérico hasta que se agregue al mapa en `catalog/categoryIcons.ts`.
 
-Resto: **Verificaciones** (bandeja: `pendiente` con `verificacion_solicitada_at`; detalle con documentos vía `createSignedUrl`, asignar especialidades y zonas, verificar o rechazar con motivo 10–500) · Usuarios (activar/desactivar con aviso de cancelación) · Facturas excedidas · Categorías · Zonas (`Tree`).
 
 ## 7. Común
 
@@ -160,17 +159,20 @@ Resto: **Verificaciones** (bandeja: `pendiente` con `verificacion_solicitada_at`
   - Al guardar se llama `refresh()` del `AuthProvider`: el nombre del menú, la zona por defecto de la búsqueda y la dirección sugerida del modal se actualizan sin recargar.
   - Seguridad: correo (solo lectura) y cambiar contraseña (`updateUser`, mínimo 8). Botón "Cerrar sesión".
 
-## 8. Orden de construcción
+## 8. Estado y cómo probar desde cero
 
-La base empieza vacía: para probar el flujo del cliente hace falta un técnico verificado, y eso requiere un admin.
+Todas las rutas del mapa (§2) están construidas; no quedan pantallas temporales. El frontend usa todas las funciones RPC de la base (`is_admin()` solo la usan las políticas RLS).
 
-1. Rutas base: `/`, protección por sesión/rol, 404, `lazy()`.
-2. Auth: login con `my_role()`, registro cliente/técnico, recuperar contraseña.
-3. Verificación de técnicos, en este orden (el admin no puede verificar sin documentos):
-   - 3a. Técnico: subir documentos y enviar a revisión.
-   - 3b. Admin: cuenta admin por SQL; bandeja de verificaciones (asignar categorías/zonas, verificar o rechazar).
-4. Cliente: buscar técnico → solicitar → mis solicitudes (lista + detalle con historial y cancelar). Va antes que la bandeja del técnico porque es lo que crea solicitudes.
-5. Técnico: bandeja de solicitudes (aceptar / rechazar / iniciar); cerrar servicio. Después: factura y calificación en el detalle del cliente.
-6. Notificaciones, perfiles, reportes.
+Las pantallas dependen unas de otras por los datos: el cliente solo encuentra técnicos verificados, y verificar exige un admin y documentos. Con una base vacía, este es el orden para un recorrido completo:
 
-Alternativa para probar antes: un seed de datos de prueba como migración revisada.
+1. **Admin:** registrarse como cliente y asignar el rol por SQL (`update profiles set rol = 'admin' where id = …`). Revisar que existan categorías y zonas activas (Admin → Categorías / Zonas).
+2. **Técnico:** registrarse (`/registro/tecnico`), subir un documento y enviar a revisión.
+3. **Admin:** Verificaciones → asignar especialidad y zona → Verificar.
+4. **Cliente:** registrarse con una zona que el técnico cubra, buscar su categoría y solicitar.
+5. **Técnico:** aceptar → iniciar → cerrar servicio con factura.
+6. **Cliente:** ver la factura y calificar.
+7. **Admin:** dashboard, reportes, facturas y usuarios reflejan lo anterior.
+
+Con dos navegadores (o uno en incógnito) se comprueban también las notificaciones en vivo entre roles.
+
+**Pendientes no críticos:** correo en Admin → Usuarios (requiere RPC de admin por migración), banners del inicio (siguen en `mocks/announcements.ts`), íconos de categorías nuevas (mapa por nombre en `catalog/categoryIcons.ts`).

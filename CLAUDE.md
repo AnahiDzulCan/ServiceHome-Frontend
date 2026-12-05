@@ -213,4 +213,4 @@ Reglas de UI, tokens y patrones: @docs/ui-style.md
 
 ## Flujos y rutas
 
-Flujo por rol, mapa de rutas y orden de construcción: @docs/flows.md
+Flujo por rol, mapa de rutas y cómo probar desde cero: @docs/flows.md

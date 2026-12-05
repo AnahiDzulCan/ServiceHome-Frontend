@@ -1,0 +1,95 @@
+/* Inicios del técnico y del admin */
+.home-date::first-letter {
+  text-transform: uppercase;
+}
+
+.home-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.home-card-hint {
+  margin: -8px 0 16px;
+}
+
+/* Dos tarjetas lado a lado en escritorio */
+.home-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+/* ===== Ranking ===== */
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ranking-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ranking-item:last-child {
+  border-bottom: none;
+}
+
+.ranking-position {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.ranking-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ranking-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.ranking-meta {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.ranking-score {
+  flex-shrink: 0;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.ranking-star {
+  color: var(--color-star);
+}
+
+@media (min-width: 1024px) {
+  .home-columns {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}

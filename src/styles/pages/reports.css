@@ -1,0 +1,12 @@
+.reports-range {
+  width: 100%;
+  max-width: 420px;
+}
+
+.reports-note {
+  margin: -8px 0 16px;
+}
+
+.reports-star {
+  color: var(--color-star);
+}

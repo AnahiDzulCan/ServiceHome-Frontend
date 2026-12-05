@@ -28,6 +28,9 @@ const MyRequests = lazy(() => import('../features/requests/pages/MyRequests'));
 const RequestDetail = lazy(() => import('../features/requests/pages/RequestDetail'));
 const CloseService = lazy(() => import('../features/invoices/pages/CloseService'));
 const TechnicianReviews = lazy(() => import('../features/reviews/pages/TechnicianReviews'));
+const TechnicianHome = lazy(() => import('../features/home/pages/TechnicianHome'));
+const AdminHome = lazy(() => import('../features/home/pages/AdminHome'));
+const AdminReports = lazy(() => import('../features/reports/pages/AdminReports'));
 
 // Rutas según docs/flows.md. ComingSoon marca las pantallas que aún no se construyen.
 export default function AppRouter() {
@@ -68,7 +71,7 @@ export default function AppRouter() {
             <Route path="verificacion" element={<TechnicianVerification />} />
             <Route path="perfil" element={<ComingSoon title="Perfil" extra={<SignOutButton />} />} />
             <Route element={<RequireVerifiedTechnician />}>
-              <Route path="inicio" element={<ComingSoon title="Inicio" />} />
+              <Route path="inicio" element={<TechnicianHome />} />
               <Route path="solicitudes" element={<MyRequests viewer="tecnico" />} />
               <Route path="solicitudes/:id" element={<RequestDetail viewer="tecnico" />} />
               <Route path="solicitudes/:id/cerrar" element={<CloseService />} />
@@ -82,12 +85,12 @@ export default function AppRouter() {
         <Route path="/admin" element={<RequireRole role="admin" />}>
           <Route element={<PanelLayout />}>
             <Route index element={<Navigate to="inicio" replace />} />
-            <Route path="inicio" element={<ComingSoon title="Dashboard" />} />
+            <Route path="inicio" element={<AdminHome />} />
             <Route path="verificaciones" element={<AdminVerificationInbox />} />
             <Route path="verificaciones/:id" element={<AdminVerificationReview />} />
             <Route path="usuarios" element={<ComingSoon title="Usuarios" />} />
             <Route path="facturas" element={<ComingSoon title="Facturas excedidas" />} />
-            <Route path="reportes" element={<ComingSoon title="Reportes" />} />
+            <Route path="reportes" element={<AdminReports />} />
             <Route path="categorias" element={<ComingSoon title="Categorías" />} />
             <Route path="zonas" element={<ComingSoon title="Zonas" />} />
           </Route>

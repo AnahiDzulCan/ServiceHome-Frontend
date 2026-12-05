@@ -1,0 +1,66 @@
+/* Barras horizontales: nombre · barra · valor. En celular la barra baja debajo del nombre. */
+.bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar-list-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'label value'
+    'bar bar';
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.bar-list-label {
+  grid-area: label;
+  min-width: 0;
+}
+
+/* El área de hover es la fila completa de la barra, más alta que la barra misma */
+.bar-list-track {
+  grid-area: bar;
+  display: flex;
+  align-items: center;
+  height: 20px;
+  border-radius: 4px;
+  cursor: default;
+}
+
+.bar-list-track:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Barra delgada; base recta, extremo de datos redondeado 4px */
+.bar-list-bar {
+  height: 10px;
+  min-width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--color-primary);
+}
+
+.bar-list-value {
+  grid-area: value;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 560px) {
+  .bar-list-row {
+    grid-template-columns: 140px 1fr 48px;
+    grid-template-areas: 'label bar value';
+  }
+
+  .bar-list-value {
+    text-align: right;
+  }
+}

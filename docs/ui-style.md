@@ -100,6 +100,12 @@ Los títulos de sección usan la clase `.section-title` (definida en `page.css`)
 
 **Estados de verificación**: etiqueta y color en `VERIFICATION_STATUS` (`features/verification/constants.ts`): Sin enviar=default, En revisión=gold, Rechazado=error, Verificado=success.
 
+**Indicadores y gráficas** (inicios, dashboard; criterios de la guía de visualización):
+- Un número clave = `<StatTile>` (`components/ui`), en una fila `.stat-row`: etiqueta en oración sin dos puntos, valor grande, pista opcional. Si lleva a otra pantalla, se le pasa `onClick` y se comporta como tarjeta clickeable. No usar gráficas de una barra para un solo número.
+- Cantidades por categoría = `<BarList>`: barras horizontales delgadas de **un solo color** (`--color-primary`), base recta, extremo redondeado 4px, valor al final en color de texto y `Tooltip` por barra. Una sola serie → sin leyenda (el título la nombra). Respetar el orden natural si existe (p. ej. estados de solicitud).
+- Datos con muchas columnas o para consultar = `Table` de antd con `scroll={{ x: true }}`.
+- Los colores de estado (Tag) identifican, no se usan como colores de serie. Si algún día se necesitan varias series, la paleta se valida antes con el script de la guía de visualización.
+
 **Estrellas**: `Rate` de antd con color `var(--color-star)` (ver `review.css`); nunca el amarillo por defecto de antd.
 
 **Montos**: siempre con `formatMoney()` (MXN). Resumen de factura con `<InvoiceSummary>` (mano de obra + materiales = total).
@@ -117,7 +123,7 @@ Los títulos de sección usan la clase `.section-title` (definida en `page.css`)
 ## 6. Layout y responsive
 
 - Primero celular. Salto principal en `@media (min-width: 768px)`. Ajuste opcional para pantallas muy angostas con `@media (max-width: 420px)`.
-- Navegación **propia**, no `Layout`/`Menu` de antd: `PanelLayout` muestra `BottomNav` en celular y `Sidebar` (260 px) en escritorio. Los ítems por rol salen de `navItems`.
+- Navegación **propia**, no `Layout`/`Menu` de antd: `PanelLayout` muestra `BottomNav` en celular y `Sidebar` (260 px) en escritorio. Los ítems por rol salen de `getNavItems` (`utils/navigation.tsx`). Con más de 5 ítems, `BottomNav` muestra 4 + "Más", que abre un `Drawer` inferior con el resto.
 - Las pantallas de sesión usan `PanelLayout`. Las públicas (login, registro, recuperar) usan `AuthCard`.
 - Estructura de cada pantalla con sesión: importar `src/styles/components/page.css` y usar sus clases, en vez de repetir estilos por página:
   - `.page` (columna con `gap: 24px`, `max-width: 1100px` centrado); `.page.is-narrow` (760 px) para formularios y detalles.

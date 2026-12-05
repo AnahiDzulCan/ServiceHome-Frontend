@@ -106,6 +106,10 @@ Los títulos de sección usan la clase `.section-title` (definida en `page.css`)
 - Datos con muchas columnas o para consultar = `Table` de antd con `scroll={{ x: true }}`.
 - Los colores de estado (Tag) identifican, no se usan como colores de serie. Si algún día se necesitan varias series, la paleta se valida antes con el script de la guía de visualización.
 
+**Contadores en el menú**: `NavItem.badge` → `Badge` de antd (`size="small"`) sobre el ícono (`NavIcon`). No leído en listas = fondo `--color-primary-soft` + punto azul + texto en negritas + texto oculto "No leída" para lectores de pantalla (nunca solo color).
+
+**Avisos en vivo**: `notification.info` de antd arriba a la derecha (con `title` y `description`), clickeable para ir al destino.
+
 **Estrellas**: `Rate` de antd con color `var(--color-star)` (ver `review.css`); nunca el amarillo por defecto de antd.
 
 **Montos**: siempre con `formatMoney()` (MXN). Resumen de factura con `<InvoiceSummary>` (mano de obra + materiales = total).

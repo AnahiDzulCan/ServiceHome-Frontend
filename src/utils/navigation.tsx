@@ -29,14 +29,16 @@ const menus = {
     { key: '/tecnico/notificaciones', label: 'Notificaciones', icon: <BellOutlined /> },
     { key: '/tecnico/perfil', label: 'Perfil', icon: <UserOutlined /> },
   ],
-  // Técnico aún sin verificar: solo puede verificarse y editar su perfil
+  // Técnico aún sin verificar: verificarse, ver avisos (p. ej. rechazo) y editar su perfil
   tecnicoSinVerificar: [
     { key: '/tecnico/verificacion', label: 'Verificación', icon: <SafetyCertificateOutlined /> },
+    { key: '/tecnico/notificaciones', label: 'Notificaciones', icon: <BellOutlined /> },
     { key: '/tecnico/perfil', label: 'Perfil', icon: <UserOutlined /> },
   ],
   admin: [
     { key: '/admin/inicio', label: 'Inicio', icon: <HomeOutlined /> },
     { key: '/admin/verificaciones', label: 'Verificaciones', icon: <SafetyCertificateOutlined /> },
+    { key: '/admin/notificaciones', label: 'Notificaciones', icon: <BellOutlined /> },
     { key: '/admin/usuarios', label: 'Usuarios', icon: <TeamOutlined /> },
     { key: '/admin/facturas', label: 'Facturas', icon: <FileTextOutlined /> },
     { key: '/admin/reportes', label: 'Reportes', icon: <BarChartOutlined /> },

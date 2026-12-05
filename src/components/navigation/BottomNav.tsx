@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Drawer } from 'antd';
 import { MenuOutlined } from '@ant-design/icons';
+import NavIcon from './NavIcon';
 import type { NavItem } from '../../types/navigation';
 
 interface Props {
@@ -35,7 +36,7 @@ export default function BottomNav({ items, activeKey, onSelect }: Props) {
             aria-current={item.key === activeKey ? 'page' : undefined}
             onClick={() => select(item.key)}
           >
-            <span className="bottom-nav-icon">{item.icon}</span>
+            <span className="bottom-nav-icon"><NavIcon item={item} /></span>
             <span className="bottom-nav-label">{item.label}</span>
           </button>
         ))}
@@ -48,7 +49,15 @@ export default function BottomNav({ items, activeKey, onSelect }: Props) {
             onClick={() => setMoreOpen(true)}
           >
             <span className="bottom-nav-icon">
-              <MenuOutlined />
+              {/* Si algo escondido tiene contador, "Más" lo suma */}
+              <NavIcon
+                item={{
+                  key: 'more',
+                  label: 'Más',
+                  icon: <MenuOutlined />,
+                  badge: hidden.reduce((sum, i) => sum + (i.badge ?? 0), 0),
+                }}
+              />
             </span>
             <span className="bottom-nav-label">Más</span>
           </button>
@@ -73,7 +82,7 @@ export default function BottomNav({ items, activeKey, onSelect }: Props) {
                 aria-current={item.key === activeKey ? 'page' : undefined}
                 onClick={() => select(item.key)}
               >
-                <span className="sidebar-item-icon">{item.icon}</span>
+                <span className="sidebar-item-icon"><NavIcon item={item} /></span>
                 {item.label}
               </button>
             ))}

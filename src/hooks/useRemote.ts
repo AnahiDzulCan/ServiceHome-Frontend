@@ -6,10 +6,13 @@ import { message } from 'antd';
  * Muestra el error con message.error e ignora respuestas viejas si el componente
  * se desmonta o cambia el fetcher. El fetcher debe ser estable (useCallback o función
  * de módulo) para no recargar en cada render.
+ * `refreshKey`: si cambia, vuelve a pedir los datos sin mostrar el estado de carga
+ * (p. ej. la versión de notificaciones en vivo).
  */
 export function useRemote<T>(
   fetcher: () => Promise<{ data: T; error: string | null }>,
   initial: T,
+  refreshKey: unknown = null,
 ) {
   const [data, setData] = useState<T>(initial);
   const [loading, setLoading] = useState(true);
@@ -28,7 +31,7 @@ export function useRemote<T>(
     return () => {
       cancelled = true;
     };
-  }, [fetcher, apply]);
+  }, [fetcher, apply, refreshKey]);
 
   const reload = useCallback(async () => apply(await fetcher()), [fetcher, apply]);
   return { data, loading, reload };

@@ -1,4 +1,7 @@
 import dayjs from 'dayjs';
+import relativeTime from 'dayjs/plugin/relativeTime';
+
+dayjs.extend(relativeTime);
 
 export const fullName =(u: { nombre: string; apellidos: string }) =>
   `${u.nombre} ${u.apellidos}`.trim();
@@ -9,7 +12,10 @@ export const initials = (u: { nombre: string; apellidos: string }) =>
 // "4 de diciembre de 2026, 15:30" (dayjs ya está en español desde main.tsx)
 export const formatDateTime = (iso: string) => dayjs(iso).format('D [de] MMMM [de] YYYY, HH:mm');
 
-const money = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+// "hace 5 minutos", "hace 2 días" (en español por el locale de main.tsx)
+export const formatRelative = (iso: string) => dayjs(iso).fromNow();
+
+const money =new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
 
 // "$1,234.50" en pesos mexicanos (CLAUDE.md: Convenciones)
 export const formatMoney = (amount: number) => money.format(amount);

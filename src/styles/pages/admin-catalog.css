@@ -1,0 +1,62 @@
+/* Categorías y zonas del admin */
+.admin-catalog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-catalog-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.admin-catalog-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+/* Eliminar a la izquierda, guardar a la derecha */
+.admin-catalog-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.admin-catalog-modal-actions > .ant-btn-dangerous {
+  margin-right: auto;
+}
+
+/* ===== Árbol de zonas ===== */
+.zone-tree {
+  font-size: 15px;
+}
+
+.zone-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+}
+
+.zone-node-name {
+  color: var(--color-text);
+}
+
+.zone-node-name.is-inactive {
+  color: var(--color-muted);
+}
+
+.zone-node-actions {
+  display: inline-flex;
+  margin-left: auto;
+}

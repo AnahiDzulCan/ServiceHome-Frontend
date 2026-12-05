@@ -2,7 +2,6 @@ import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import PageLoader from '../components/ui/PageLoader';
 import PanelLayout from '../layouts/PanelLayout';
-import ComingSoon from '../components/common/ComingSoon';
 import { PublicOnly, RequireRole, RequireVerifiedTechnician, RootRedirect } from './guards';
 
 // Cada página se descarga solo cuando se visita
@@ -34,8 +33,10 @@ const Notifications = lazy(() => import('../features/notifications/pages/Notific
 const Profile = lazy(() => import('../features/profile/pages/Profile'));
 const AdminUsers = lazy(() => import('../features/users/pages/AdminUsers'));
 const AdminInvoices = lazy(() => import('../features/invoices/pages/AdminInvoices'));
+const AdminCategories = lazy(() => import('../features/catalog/pages/AdminCategories'));
+const AdminZones = lazy(() => import('../features/catalog/pages/AdminZones'));
 
-// Rutas según docs/flows.md. ComingSoon marca las pantallas que aún no se construyen.
+// Rutas según docs/flows.md
 export default function AppRouter() {
   return (
     <Suspense fallback={<PageLoader />}>
@@ -97,8 +98,8 @@ export default function AppRouter() {
             <Route path="usuarios" element={<AdminUsers />} />
             <Route path="facturas" element={<AdminInvoices />} />
             <Route path="reportes" element={<AdminReports />} />
-            <Route path="categorias" element={<ComingSoon title="Categorías" />} />
-            <Route path="zonas" element={<ComingSoon title="Zonas" />} />
+            <Route path="categorias" element={<AdminCategories />} />
+            <Route path="zonas" element={<AdminZones />} />
           </Route>
         </Route>
 

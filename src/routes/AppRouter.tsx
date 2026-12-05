@@ -31,6 +31,7 @@ const TechnicianReviews = lazy(() => import('../features/reviews/pages/Technicia
 const TechnicianHome = lazy(() => import('../features/home/pages/TechnicianHome'));
 const AdminHome = lazy(() => import('../features/home/pages/AdminHome'));
 const AdminReports = lazy(() => import('../features/reports/pages/AdminReports'));
+const Notifications = lazy(() => import('../features/notifications/pages/Notifications'));
 
 // Rutas según docs/flows.md. ComingSoon marca las pantallas que aún no se construyen.
 export default function AppRouter() {
@@ -59,7 +60,7 @@ export default function AppRouter() {
             <Route path="buscar" element={<SearchTechnicians />} />
             <Route path="solicitudes" element={<MyRequests viewer="cliente" />} />
             <Route path="solicitudes/:id" element={<RequestDetail viewer="cliente" />} />
-            <Route path="notificaciones" element={<ComingSoon title="Notificaciones" />} />
+            <Route path="notificaciones" element={<Notifications />} />
             <Route path="perfil" element={<ComingSoon title="Perfil" extra={<SignOutButton />} />} />
           </Route>
         </Route>
@@ -69,6 +70,8 @@ export default function AppRouter() {
           <Route element={<PanelLayout />}>
             <Route index element={<Navigate to="inicio" replace />} />
             <Route path="verificacion" element={<TechnicianVerification />} />
+            {/* Disponible sin verificar: ahí llegan los avisos de verificado / rechazado */}
+            <Route path="notificaciones" element={<Notifications />} />
             <Route path="perfil" element={<ComingSoon title="Perfil" extra={<SignOutButton />} />} />
             <Route element={<RequireVerifiedTechnician />}>
               <Route path="inicio" element={<TechnicianHome />} />
@@ -76,7 +79,6 @@ export default function AppRouter() {
               <Route path="solicitudes/:id" element={<RequestDetail viewer="tecnico" />} />
               <Route path="solicitudes/:id/cerrar" element={<CloseService />} />
               <Route path="resenas" element={<TechnicianReviews />} />
-              <Route path="notificaciones" element={<ComingSoon title="Notificaciones" />} />
             </Route>
           </Route>
         </Route>
@@ -88,6 +90,7 @@ export default function AppRouter() {
             <Route path="inicio" element={<AdminHome />} />
             <Route path="verificaciones" element={<AdminVerificationInbox />} />
             <Route path="verificaciones/:id" element={<AdminVerificationReview />} />
+            <Route path="notificaciones" element={<Notifications />} />
             <Route path="usuarios" element={<ComingSoon title="Usuarios" />} />
             <Route path="facturas" element={<ComingSoon title="Facturas excedidas" />} />
             <Route path="reportes" element={<AdminReports />} />

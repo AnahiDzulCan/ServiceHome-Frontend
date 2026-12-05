@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { useRemote } from '../../hooks/useRemote';
+import { useLiveVersion } from '../notifications/hooks';
 import {
   fetchMyDocuments,
   fetchTechnicianReview,
@@ -19,8 +20,10 @@ export function useMyDocuments(technicianId: string) {
 
 // Admin: técnicos según el filtro de la pantalla de verificaciones
 export function useTechnicians(filter: TechnicianFilter) {
+  // Se actualiza en vivo: los admins reciben una notificación cuando un técnico envía documentos
+  const live = useLiveVersion();
   const fetcher = useCallback(() => fetchTechnicians(filter), [filter]);
-  const { data, loading } = useRemote<TechnicianListItem[]>(fetcher, []);
+  const { data, loading } = useRemote<TechnicianListItem[]>(fetcher, [], live);
   return { technicians: data, loading };
 }
 

@@ -1,4 +1,5 @@
 import { HomeOutlined } from '@ant-design/icons';
+import NavIcon from './NavIcon';
 import type { NavItem } from '../../types/navigation';
 import UserCard from './UserCard';
 
@@ -27,7 +28,7 @@ export default function Sidebar({ items, activeKey, onSelect, user, onSignOut }:
             aria-current={item.key === activeKey ? 'page' : undefined}
             onClick={() => onSelect(item.key)}
           >
-            <span className="sidebar-item-icon">{item.icon}</span>
+            <span className="sidebar-item-icon"><NavIcon item={item} /></span>
             {item.label}
           </button>
         ))}

@@ -25,6 +25,7 @@ Revisado contra la base el 2026-12-04.
 | `/restablecer` | `/cliente/perfil` | `/tecnico/resenas` | `/admin/reportes` |
 | | | `/tecnico/notificaciones` | `/admin/categorias` |
 | | | `/tecnico/perfil` | `/admin/zonas` |
+| | | | `/admin/notificaciones` |
 
 Menú (`navItems`): usar "Mis solicitudes" en cliente y técnico (mismo término que la base).
 
@@ -137,7 +138,11 @@ Resto: **Verificaciones** (bandeja: `pendiente` con `verificacion_solicitada_at`
 
 ## 7. Común
 
-- **Notificaciones**: campana con contador de `leida = false`. Al tocar una: `update({ leida: true })` y navegar a `/<rol>/solicitudes/:solicitud_id`.
+- **Notificaciones** `/<rol>/notificaciones` (los tres roles; el técnico la tiene aunque no esté verificado, porque ahí le llega el resultado de su verificación):
+  - Las crean triggers (`log_request_status`, `solicitar_verificacion`, `admin_verificar_tecnico`). El frontend solo las lee y marca `leida`.
+  - Contador de no leídas como `Badge` sobre "Notificaciones" en el menú (y sobre "Más" si quedó escondida).
+  - Al tocar una: se marca leída y navega a `/<rol>/solicitudes/:solicitud_id`; sin solicitud → `/tecnico/verificacion` o `/admin/verificaciones` (`notificationTarget`). "Marcar todas como leídas". Se muestran las 50 más recientes.
+  - **En vivo** con Supabase Realtime (`notifications` ya está en la publicación `supabase_realtime`; RLS aplica): toast con el mensaje, contador +1 y `version` +1. Los hooks de solicitudes y de la bandeja de verificaciones usan `version` como `refreshKey` de `useRemote`, así las pantallas se actualizan sin recargar. Si el técnico recibe un aviso sin solicitud (verificación), se llama `refresh()` del `AuthProvider` y su menú y rutas cambian al momento.
 - Perfil: solo columnas permitidas (`nombre`, `apellidos`, `telefono`, `direccion`, `zona_id`).
 
 ## 8. Orden de construcción

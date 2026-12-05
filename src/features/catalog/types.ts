@@ -1,16 +1,9 @@
 import type { Tables } from '../../types/supabase';
 
-export interface Category {
-  id: number;
-  nombre: string;
-  descripcion: string | null;
-  activa: boolean;
-  mano_obra_max: number | null;
-}
+// Categoría activa tal como la usan las pantallas (inicio, búsqueda, asignación del admin)
+export type Category = Pick<Tables<'service_categories'>, 'id' | 'nombre' | 'descripcion'>;
 
-export type CategoryOption = Pick<Tables<'service_categories'>, 'id' | 'nombre'>;
-
-export type Zone =Pick<Tables<'zones'>, 'id' | 'nombre' | 'zona_padre_id'>;
+export type Zone = Pick<Tables<'zones'>, 'id' | 'nombre' | 'zona_padre_id'>;
 
 // Nodo para TreeSelect / Tree de antd
 export interface ZoneNode {

@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import { message } from 'antd';
+import { useCallback } from 'react';
+import { useRemote } from '../../hooks/useRemote';
 import {
   fetchMyDocuments,
   fetchTechnicianReview,
@@ -9,37 +9,6 @@ import {
   type TechnicianReview,
 } from './api';
 import type { TechnicianDocument } from './types';
-
-/**
- * Carga datos con `fetcher` al montar y cuando cambia; `reload` vuelve a pedirlos.
- * Ignora respuestas viejas si el componente se desmonta o cambia el fetcher.
- */
-function useRemote<T>(
-  fetcher: () => Promise<{ data: T; error: string | null }>,
-  initial: T,
-) {
-  const [data, setData] = useState<T>(initial);
-  const [loading, setLoading] = useState(true);
-
-  const apply = useCallback(({ data: next, error }: { data: T; error: string | null }) => {
-    if (error) message.error(error);
-    setData(next);
-    setLoading(false);
-  }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetcher().then((result) => {
-      if (!cancelled) apply(result);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [fetcher, apply]);
-
-  const reload = useCallback(async () => apply(await fetcher()), [fetcher, apply]);
-  return { data, loading, reload };
-}
 
 // Técnico: sus propios documentos
 export function useMyDocuments(technicianId: string) {

@@ -1,0 +1,19 @@
+/* Servicio + zona en una fila; uno debajo del otro en celular */
+.search-filters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.technician-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .search-filters {
+    grid-template-columns: 1fr 1fr;
+    max-width: 640px;
+  }
+}

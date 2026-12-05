@@ -193,6 +193,7 @@ Rutas protegidas por sesión y por rol. Navegación propia vía `PanelLayout` (S
   │  ├─ components/    piezas del dominio
   │  └─ pages/         pantallas que monta el router
   ├─ components/   UI compartida SIN lógica de negocio ni Supabase (ui/, navigation/, common/)
+  ├─ hooks/        hooks genéricos sin dominio (useRemote: cargar datos de un api.ts con loading/reload)
   ├─ utils/        funciones puras y configuración de la app (format, navigation)
   ├─ styles/       tokens y un CSS por componente/página (ver docs/ui-style.md)
   └─ mocks/        datos de ejemplo temporales; se borran al conectar datos reales
@@ -200,7 +201,8 @@ Rutas protegidas por sesión y por rol. Navegación propia vía `PanelLayout` (S
 - Dominios: `auth`, `home`, `announcements`, `catalog` (categorías y zonas), `requests`, `verification`, `invoices`, `reviews`, `notifications`, `profile`, `users`, `reports`. Una carpeta se crea cuando su dominio tiene código.
 - Si un componente toca Supabase o pertenece a un solo dominio, va en su feature; `components/` es solo para piezas reutilizables por cualquier feature.
 - Solo los `api.ts` importan `lib/supabase` (excepción: `AuthProvider`, que escucha `onAuthStateChange`). Nunca llamadas a Supabase sueltas en componentes de UI.
-- Una feature puede importar de otra (p. ej. `home` usa `catalog` y `auth/hooks`), pero `components/`, `utils/` y `types/` nunca importan de `features/`.
+- Una feature puede importar de otra (p. ej. `home` usa `catalog` y `auth/hooks`), pero `components/`, `hooks/`, `utils/` y `types/` nunca importan de `features/`.
+- Para leer datos en una pantalla, el hook de la feature envuelve su función de `api.ts` con `useRemote` (con `useCallback` si depende de parámetros); no repetir `useEffect` + `useState` a mano.
 - Tipos con los helpers generados: `Tables<'v_solicitudes'>`, `TablesInsert<'service_requests'>`, `Enums<'request_status'>`.
 - Textos de la UI en español (México). Moneda MXN con `Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' })`.
 - Siempre manejar `{ data, error }` de supabase-js; nunca asumir que `data` existe.

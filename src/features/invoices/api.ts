@@ -1,5 +1,22 @@
 import { supabase } from '../../lib/supabase';
 import { DEFAULT_UNIT } from './constants';
+import type { Invoice } from './types';
+
+// Factura de una solicitud finalizada con sus partidas (la ven el cliente, el técnico y el admin)
+export async function fetchInvoice(
+  requestId: string,
+): Promise<{ data: Invoice | null; error: string | null }> {
+  const { data, error } = await supabase
+    .from('invoices')
+    .select(
+      `id, mano_obra, total_materiales, total, excede_referencia, justificacion_mano_obra, notas, created_at,
+       items:invoice_items(id, descripcion, cantidad, unidad, precio_unitario, importe)`,
+    )
+    .eq('solicitud_id', requestId)
+    .order('id', { referencedTable: 'invoice_items', ascending: true })
+    .maybeSingle();
+  return { data: data ?? null, error: error?.message ?? null };
+}
 
 // Lo que necesita el formulario de cierre: la solicitud y el tope de mano de obra de su categoría
 export async function fetchCloseContext(requestId: string) {

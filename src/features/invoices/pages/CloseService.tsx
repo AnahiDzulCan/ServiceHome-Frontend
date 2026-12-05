@@ -17,6 +17,7 @@ import {
   MATERIALS_MAX,
   NOTES_MAX,
 } from '../constants';
+import InvoiceSummary from '../components/InvoiceSummary';
 import { useCloseContext } from '../hooks';
 import '../../../styles/components/form.css';
 import '../../../styles/components/page.css';
@@ -247,20 +248,7 @@ export default function CloseService() {
         </section>
 
         <section className="surface-card close-service-summary">
-          <dl>
-            <div>
-              <dt>Mano de obra</dt>
-              <dd>{formatMoney(totals.labor)}</dd>
-            </div>
-            <div>
-              <dt>Materiales</dt>
-              <dd>{formatMoney(totals.materials)}</dd>
-            </div>
-            <div className="is-total">
-              <dt>Total</dt>
-              <dd>{formatMoney(totals.total)}</dd>
-            </div>
-          </dl>
+          <InvoiceSummary labor={totals.labor} materials={totals.materials} total={totals.total} />
           <Button
             type="primary"
             htmlType="submit"

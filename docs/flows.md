@@ -135,6 +135,11 @@ Pantalla según `technician_profiles.verificacion`:
 
 **Reportes** `/admin/reportes`: `RangePicker` (atajos: este mes, últimos 30 días, este año; vacío = todo) → tablas de servicios por categoría y por zona (una columna por estado + total) y ranking top 10 (histórico, no depende de las fechas). Las fechas filtran por `created_at` de la solicitud y los conteos son por estado **actual**.
 
+**Usuarios** `/admin/usuarios`: tabla de `profiles` (nombre, rol, teléfono, registro, estado) con búsqueda sin acentos por nombre/teléfono y filtros por rol y estado. "Desactivar" pide confirmación (para técnicos avisa que se cancelan sus solicitudes abiertas y que reactivar no las restaura) → `admin_set_usuario_activo`. Sin acción sobre la propia cuenta (la base tampoco lo permite). Los técnicos tienen acceso directo a su verificación.
+- El **correo no se muestra**: está en `auth.users` y el frontend no puede leerlo sin la `service_role`. Si se necesita, hace falta una función RPC de admin (migración).
+
+**Facturas** `/admin/facturas` (`?ver=todas`): `admin_facturas_revision`; por defecto solo las que exceden el tope. Mano de obra con su tope, materiales, total y `Tag` "Excede". Cada fila se expande con la factura completa (`InvoiceSection` con justificación).
+
 Resto: **Verificaciones** (bandeja: `pendiente` con `verificacion_solicitada_at`; detalle con documentos vía `createSignedUrl`, asignar especialidades y zonas, verificar o rechazar con motivo 10–500) · Usuarios (activar/desactivar con aviso de cancelación) · Facturas excedidas · Categorías · Zonas (`Tree`).
 
 ## 7. Común

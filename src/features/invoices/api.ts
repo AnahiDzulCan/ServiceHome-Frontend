@@ -1,6 +1,16 @@
 import { supabase } from '../../lib/supabase';
 import { DEFAULT_UNIT } from './constants';
-import type { Invoice } from './types';
+import type { Invoice, InvoiceReviewRow } from './types';
+
+// Admin: facturas más recientes primero; con `onlyExceeded` solo las que superan el tope
+export async function fetchInvoiceReview(
+  onlyExceeded: boolean,
+): Promise<{ data: InvoiceReviewRow[]; error: string | null }> {
+  const { data, error } = await supabase.rpc('admin_facturas_revision', {
+    p_solo_excedidas: onlyExceeded,
+  });
+  return { data: data ?? [], error: error?.message ?? null };
+}
 
 // Factura de una solicitud finalizada con sus partidas (la ven el cliente, el técnico y el admin)
 export async function fetchInvoice(

@@ -140,6 +140,11 @@ Pantalla según `technician_profiles.verificacion`:
 
 **Facturas** `/admin/facturas` (`?ver=todas`): `admin_facturas_revision`; por defecto solo las que exceden el tope. Mano de obra con su tope, materiales, total y `Tag` "Excede". Cada fila se expande con la factura completa (`InvoiceSection` con justificación).
 
+**Categorías** `/admin/categorias`: tabla con nombre (ícono), descripción, tope de mano de obra y estado; crear/editar en modal (nombre único, descripción, `mano_obra_max` vacío = sin tope, activa).
+**Zonas** `/admin/zonas`: `Tree` con todas las zonas (incluidas inactivas); en cada nodo "agregar subzona" y "editar". El modal permite mover la zona (`TreeSelect` sin la propia zona ni sus subzonas; el trigger `validate_zone_parent` también lo impide) y activarla/desactivarla.
+- En ambas, la acción normal es **desactivar** (deja de aparecer en registro, búsqueda y solicitudes nuevas; lo existente no cambia). "Eliminar" solo funciona si nadie la usa: las llaves foráneas de solicitudes, técnicos, perfiles y subzonas lo bloquean (`23503` → mensaje en español).
+- Los íconos de categoría salen de `renderCategoryIcon` por nombre; una categoría nueva usa el ícono genérico hasta que se agregue al mapa en `catalog/categoryIcons.ts`.
+
 Resto: **Verificaciones** (bandeja: `pendiente` con `verificacion_solicitada_at`; detalle con documentos vía `createSignedUrl`, asignar especialidades y zonas, verificar o rechazar con motivo 10–500) · Usuarios (activar/desactivar con aviso de cancelación) · Facturas excedidas · Categorías · Zonas (`Tree`).
 
 ## 7. Común

@@ -27,6 +27,13 @@
   width: 100%;
 }
 
+/* TextArea con showCount: antd pinta el contador una línea (22px) debajo del campo con
+   posición absoluta, sin reservar el espacio, y choca con el `extra` o el error del
+   Form.Item. El margen le da su propia línea. */
+.app-form .ant-input-textarea-show-count {
+  margin-bottom: 22px;
+}
+
 /* Dos campos lado a lado (nombre + apellidos); uno debajo del otro en pantallas angostas */
 .app-form-row {
   display: grid;

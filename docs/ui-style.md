@@ -92,6 +92,7 @@ Los títulos de sección usan la clase `.section-title` (definida en `page.css`)
 - Al final, un único botón principal: `<Button type="primary" htmlType="submit" size="large" block>`, con `loading` mientras se envía.
 - Las reglas de validación repiten los límites de la base (mín./máx. de caracteres) con mensajes en español.
 - Campos opcionales: escribir "(opcional)" en el label.
+- `Input.TextArea` con `showCount` solo dentro de `.app-form`: `form.css` le reserva la línea del contador para que no se encime con el `extra` o el mensaje de error.
 - Dos campos cortos lado a lado (nombre + apellidos, contraseña + confirmar): envolverlos en `<div className="app-form-row">`; en pantallas angostas quedan uno debajo del otro.
 - Inputs de texto con ícono `prefix` (como Login), para que todos tengan la misma altura y estilo.
 - Reglas de validación reutilizables de auth (contraseña, confirmar, teléfono) en `features/auth/validation.ts`.

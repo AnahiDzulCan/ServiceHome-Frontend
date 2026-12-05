@@ -9,6 +9,11 @@ export interface CurrentUser {
   // Solo para técnicos; null en cliente y admin
   technician: Pick<
     Tables<'technician_profiles'>,
-    'verificacion' | 'verificacion_solicitada_at' | 'promedio_calificacion' | 'total_calificaciones'
+    | 'verificacion'
+    | 'verificacion_solicitada_at'
+    | 'motivo_rechazo'
+    | 'rechazado_at'
+    | 'promedio_calificacion'
+    | 'total_calificaciones'
   > | null;
 }

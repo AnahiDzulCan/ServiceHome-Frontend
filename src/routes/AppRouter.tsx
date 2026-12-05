@@ -32,6 +32,8 @@ const AdminHome = lazy(() => import('../features/home/pages/AdminHome'));
 const AdminReports = lazy(() => import('../features/reports/pages/AdminReports'));
 const Notifications = lazy(() => import('../features/notifications/pages/Notifications'));
 const Profile = lazy(() => import('../features/profile/pages/Profile'));
+const AdminUsers = lazy(() => import('../features/users/pages/AdminUsers'));
+const AdminInvoices = lazy(() => import('../features/invoices/pages/AdminInvoices'));
 
 // Rutas según docs/flows.md. ComingSoon marca las pantallas que aún no se construyen.
 export default function AppRouter() {
@@ -92,8 +94,8 @@ export default function AppRouter() {
             <Route path="verificaciones/:id" element={<AdminVerificationReview />} />
             <Route path="notificaciones" element={<Notifications />} />
             <Route path="perfil" element={<Profile />} />
-            <Route path="usuarios" element={<ComingSoon title="Usuarios" />} />
-            <Route path="facturas" element={<ComingSoon title="Facturas excedidas" />} />
+            <Route path="usuarios" element={<AdminUsers />} />
+            <Route path="facturas" element={<AdminInvoices />} />
             <Route path="reportes" element={<AdminReports />} />
             <Route path="categorias" element={<ComingSoon title="Categorías" />} />
             <Route path="zonas" element={<ComingSoon title="Zonas" />} />

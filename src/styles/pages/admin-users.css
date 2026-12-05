@@ -1,0 +1,31 @@
+.admin-users-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-users-filters .ant-input-affix-wrapper {
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+
+/* Los Segmented pueden desplazarse en celular si no caben */
+.admin-users-filters .ant-segmented {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.admin-users-name {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.admin-users-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

@@ -1,0 +1,71 @@
+.technician-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.technician-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.technician-card-avatar {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.technician-card-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.technician-card-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.technician-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.technician-card-star {
+  color: var(--color-star);
+}
+
+/* Máximo 3 líneas de descripción */
+.technician-card-description {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.technician-card .ant-btn-primary {
+  margin-top: auto;
+}

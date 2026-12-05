@@ -83,7 +83,11 @@ RequestModal "Solicitar <categoría> con <técnico>"
 
 Por qué este orden: en `service_requests`, `tecnico_id` y `zona_id` son NOT NULL y el trigger `validate_new_request` exige que el técnico esté verificado y activo, ofrezca la categoría y cubra la zona (`zone_covers`).
 
-**Mis solicitudes** (`v_solicitudes`): lista con filtro por estado y `Tag`. Detalle:
+- Inicio usa las categorías reales (`service_categories` activas); al tocar una se abre `/cliente/buscar?categoria=:id`.
+- En la búsqueda, servicio y zona se cambian con `Select` / `TreeSelect` y quedan en la URL.
+
+**Mis solicitudes** (`v_solicitudes`): pestañas Activas (pendiente, aceptado, en proceso) · Historial (`?ver=historial`), cada fila con `Tag` de estado. Detalle:
+- Aviso según el estado (esperando respuesta, aceptada, rechazada → "Buscar otro" con la misma categoría y zona).
 - Historial (`request_status_history`) como `Timeline`.
 - **Cancelar** solo en `pendiente` / `aceptado`, con confirmación.
 - Teléfono/dirección del técnico solo en `aceptado` / `en_proceso` / `finalizado` (RLS).
@@ -135,8 +139,8 @@ La base empieza vacía: para probar el flujo del cliente hace falta un técnico 
 3. Verificación de técnicos, en este orden (el admin no puede verificar sin documentos):
    - 3a. Técnico: subir documentos y enviar a revisión.
    - 3b. Admin: cuenta admin por SQL; bandeja de verificaciones (asignar categorías/zonas, verificar o rechazar).
-4. Técnico: bandeja de solicitudes; cerrar servicio.
-5. Cliente: buscar técnico → solicitar → mis solicitudes → calificar.
+4. Cliente: buscar técnico → solicitar → mis solicitudes (lista + detalle con historial y cancelar). Va antes que la bandeja del técnico porque es lo que crea solicitudes.
+5. Técnico: bandeja de solicitudes (aceptar / rechazar / iniciar); cerrar servicio. Después: factura y calificación en el detalle del cliente.
 6. Notificaciones, perfiles, reportes.
 
 Alternativa para probar antes: un seed de datos de prueba como migración revisada.

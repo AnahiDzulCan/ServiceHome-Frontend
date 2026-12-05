@@ -29,6 +29,14 @@
   color: var(--color-text);
 }
 
+/* Título + Tag de estado en la misma línea */
+.page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
 .page-subtitle {
   margin: 6px 0 0;
   font-size: 16px;

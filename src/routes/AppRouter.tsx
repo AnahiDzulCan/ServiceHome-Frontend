@@ -23,6 +23,9 @@ const AdminVerificationInbox = lazy(
 const AdminVerificationReview = lazy(
   () => import('../features/verification/pages/AdminVerificationReview'),
 );
+const SearchTechnicians = lazy(() => import('../features/requests/pages/SearchTechnicians'));
+const MyRequests = lazy(() => import('../features/requests/pages/MyRequests'));
+const RequestDetail = lazy(() => import('../features/requests/pages/RequestDetail'));
 
 // Rutas según docs/flows.md. ComingSoon marca las pantallas que aún no se construyen.
 export default function AppRouter() {
@@ -48,9 +51,9 @@ export default function AppRouter() {
           <Route element={<PanelLayout />}>
             <Route index element={<Navigate to="inicio" replace />} />
             <Route path="inicio" element={<ClientHome />} />
-            <Route path="buscar" element={<ComingSoon title="Buscar técnico" />} />
-            <Route path="solicitudes" element={<ComingSoon title="Mis solicitudes" />} />
-            <Route path="solicitudes/:id" element={<ComingSoon title="Detalle de solicitud" />} />
+            <Route path="buscar" element={<SearchTechnicians />} />
+            <Route path="solicitudes" element={<MyRequests />} />
+            <Route path="solicitudes/:id" element={<RequestDetail />} />
             <Route path="notificaciones" element={<ComingSoon title="Notificaciones" />} />
             <Route path="perfil" element={<ComingSoon title="Perfil" extra={<SignOutButton />} />} />
           </Route>

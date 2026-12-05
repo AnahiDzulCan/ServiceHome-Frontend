@@ -26,6 +26,7 @@ Revisado contra la base el 2026-12-04.
 | | | `/tecnico/notificaciones` | `/admin/categorias` |
 | | | `/tecnico/perfil` | `/admin/zonas` |
 | | | | `/admin/notificaciones` |
+| | | | `/admin/perfil` |
 
 Menú (`navItems`): usar "Mis solicitudes" en cliente y técnico (mismo término que la base).
 
@@ -143,7 +144,11 @@ Resto: **Verificaciones** (bandeja: `pendiente` con `verificacion_solicitada_at`
   - Contador de no leídas como `Badge` sobre "Notificaciones" en el menú (y sobre "Más" si quedó escondida).
   - Al tocar una: se marca leída y navega a `/<rol>/solicitudes/:solicitud_id`; sin solicitud → `/tecnico/verificacion` o `/admin/verificaciones` (`notificationTarget`). "Marcar todas como leídas". Se muestran las 50 más recientes.
   - **En vivo** con Supabase Realtime (`notifications` ya está en la publicación `supabase_realtime`; RLS aplica): toast con el mensaje, contador +1 y `version` +1. Los hooks de solicitudes y de la bandeja de verificaciones usan `version` como `refreshKey` de `useRemote`, así las pantallas se actualizan sin recargar. Si el técnico recibe un aviso sin solicitud (verificación), se llama `refresh()` del `AuthProvider` y su menú y rutas cambian al momento.
-- Perfil: solo columnas permitidas (`nombre`, `apellidos`, `telefono`, `direccion`, `zona_id`).
+- **Perfil** `/<rol>/perfil` (los tres roles; para el admin también es donde cierra sesión en celular):
+  - Datos personales: solo columnas permitidas (`nombre`, `apellidos`, `telefono`, `direccion`, `zona_id`). Mismas validaciones que el registro; teléfono obligatorio para el técnico. Vacío se guarda como `null`.
+  - Técnico: perfil profesional (`experiencia_anios`, `descripcion` ≤1000, la ven los clientes al buscar) y especialidades/zonas de servicio **solo lectura** como `Tag`.
+  - Al guardar se llama `refresh()` del `AuthProvider`: el nombre del menú, la zona por defecto de la búsqueda y la dirección sugerida del modal se actualizan sin recargar.
+  - Seguridad: correo (solo lectura) y cambiar contraseña (`updateUser`, mínimo 8). Botón "Cerrar sesión".
 
 ## 8. Orden de construcción
 

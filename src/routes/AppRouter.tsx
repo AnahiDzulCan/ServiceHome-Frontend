@@ -1,7 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import PageLoader from '../components/ui/PageLoader';
-import SignOutButton from '../features/auth/components/SignOutButton';
 import PanelLayout from '../layouts/PanelLayout';
 import ComingSoon from '../components/common/ComingSoon';
 import { PublicOnly, RequireRole, RequireVerifiedTechnician, RootRedirect } from './guards';
@@ -32,6 +31,7 @@ const TechnicianHome = lazy(() => import('../features/home/pages/TechnicianHome'
 const AdminHome = lazy(() => import('../features/home/pages/AdminHome'));
 const AdminReports = lazy(() => import('../features/reports/pages/AdminReports'));
 const Notifications = lazy(() => import('../features/notifications/pages/Notifications'));
+const Profile = lazy(() => import('../features/profile/pages/Profile'));
 
 // Rutas según docs/flows.md. ComingSoon marca las pantallas que aún no se construyen.
 export default function AppRouter() {
@@ -61,7 +61,7 @@ export default function AppRouter() {
             <Route path="solicitudes" element={<MyRequests viewer="cliente" />} />
             <Route path="solicitudes/:id" element={<RequestDetail viewer="cliente" />} />
             <Route path="notificaciones" element={<Notifications />} />
-            <Route path="perfil" element={<ComingSoon title="Perfil" extra={<SignOutButton />} />} />
+            <Route path="perfil" element={<Profile />} />
           </Route>
         </Route>
 
@@ -72,7 +72,7 @@ export default function AppRouter() {
             <Route path="verificacion" element={<TechnicianVerification />} />
             {/* Disponible sin verificar: ahí llegan los avisos de verificado / rechazado */}
             <Route path="notificaciones" element={<Notifications />} />
-            <Route path="perfil" element={<ComingSoon title="Perfil" extra={<SignOutButton />} />} />
+            <Route path="perfil" element={<Profile />} />
             <Route element={<RequireVerifiedTechnician />}>
               <Route path="inicio" element={<TechnicianHome />} />
               <Route path="solicitudes" element={<MyRequests viewer="tecnico" />} />
@@ -91,6 +91,7 @@ export default function AppRouter() {
             <Route path="verificaciones" element={<AdminVerificationInbox />} />
             <Route path="verificaciones/:id" element={<AdminVerificationReview />} />
             <Route path="notificaciones" element={<Notifications />} />
+            <Route path="perfil" element={<Profile />} />
             <Route path="usuarios" element={<ComingSoon title="Usuarios" />} />
             <Route path="facturas" element={<ComingSoon title="Facturas excedidas" />} />
             <Route path="reportes" element={<AdminReports />} />

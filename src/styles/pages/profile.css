@@ -1,0 +1,58 @@
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.profile-avatar {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* Secciones del formulario separadas como en el resto de las páginas */
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.profile-readonly-hint {
+  margin: -8px 0 16px;
+}
+
+.profile-readonly {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.profile-readonly-label {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.profile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+@media (min-width: 560px) {
+  .profile-readonly {
+    grid-template-columns: 140px 1fr;
+    align-items: start;
+  }
+
+  .profile-tags {
+    margin-bottom: 0;
+  }
+}

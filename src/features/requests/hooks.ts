@@ -20,8 +20,8 @@ export function useMyRequests() {
   return { requests: data, loading, reload };
 }
 
-export function useRequestDetail(id: string) {
-  const fetcher = useCallback(() => fetchRequestDetail(id), [id]);
+export function useRequestDetail(id: string, viewer: 'cliente' | 'tecnico') {
+  const fetcher = useCallback(() => fetchRequestDetail(id, viewer), [id, viewer]);
   const { data, loading, reload } = useRemote<RequestDetail | null>(fetcher, null);
   return { detail: data, loading, reload };
 }

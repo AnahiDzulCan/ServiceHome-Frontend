@@ -50,12 +50,15 @@ export async function fetchMyRequests(): Promise<{ data: RequestRow[]; error: st
 export interface RequestDetail {
   request: RequestRow;
   history: { estado: RequestStatus; created_at: string }[];
-  // Teléfono del técnico: solo cuando RLS lo permite (aceptado, en proceso, finalizado)
-  technicianPhone: string | null;
+  // Teléfono de la otra parte (técnico para el cliente, cliente para el técnico).
+  // Solo desde que la solicitud se acepta: así lo permite RLS al cliente y así lo
+  // mostramos también al técnico, para que ambos lo vean al mismo tiempo.
+  counterpartPhone: string | null;
 }
 
 export async function fetchRequestDetail(
   id: string,
+  viewer: 'cliente' | 'tecnico',
 ): Promise<{ data: RequestDetail | null; error: string | null }> {
   const [req, hist] = await Promise.all([
     supabase.from('v_solicitudes').select('*').eq('id', id).maybeSingle(),
@@ -70,18 +73,19 @@ export async function fetchRequestDetail(
   }
   if (!req.data) return { data: null, error: null };
 
-  let technicianPhone: string | null = null;
-  const { estado, tecnico_id } = req.data;
-  if (estado && tecnico_id && CONTACT_VISIBLE.includes(estado)) {
+  let counterpartPhone: string | null = null;
+  const { estado } = req.data;
+  const counterpartId = viewer === 'cliente' ? req.data.tecnico_id : req.data.cliente_id;
+  if (estado && counterpartId && CONTACT_VISIBLE.includes(estado)) {
     const { data } = await supabase
       .from('profiles')
       .select('telefono')
-      .eq('id', tecnico_id)
+      .eq('id', counterpartId)
       .maybeSingle();
-    technicianPhone = data?.telefono ?? null;
+    counterpartPhone = data?.telefono ?? null;
   }
 
-  return { data: { request: req.data, history: hist.data ?? [], technicianPhone }, error: null };
+  return { data: { request: req.data, history: hist.data ?? [], counterpartPhone }, error: null };
 }
 
 // Cambio de estado: solo se puede actualizar la columna `estado`; la base valida la transición

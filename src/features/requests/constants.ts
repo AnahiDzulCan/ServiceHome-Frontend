@@ -10,14 +10,30 @@ export const REQUEST_STATUS: Record<RequestStatus, { label: string; color: strin
   cancelado: { label: 'Cancelada', color: 'default' },
 };
 
-// Estados en los que la solicitud sigue viva (pestaña "Activas")
-export const ACTIVE_STATUSES: RequestStatus[] = ['pendiente', 'aceptado', 'en_proceso'];
-
 // El cliente solo puede cancelar en estos estados (validate_status_transition)
 export const CLIENT_CANCELLABLE: RequestStatus[] = ['pendiente', 'aceptado'];
 
 // Desde estos estados RLS deja al cliente ver teléfono y dirección del técnico
 export const CONTACT_VISIBLE: RequestStatus[] = ['aceptado', 'en_proceso', 'finalizado'];
+
+export type Viewer = 'cliente' | 'tecnico';
+
+// Pestañas de "Mis solicitudes" por rol. El técnico separa sus solicitudes activas por etapa.
+export const REQUEST_TABS: Record<
+  Viewer,
+  { key: string; label: string; statuses: RequestStatus[] }[]
+> = {
+  cliente: [
+    { key: 'activas', label: 'Activas', statuses: ['pendiente', 'aceptado', 'en_proceso'] },
+    { key: 'historial', label: 'Historial', statuses: ['finalizado', 'rechazado', 'cancelado'] },
+  ],
+  tecnico: [
+    { key: 'pendientes', label: 'Pendientes', statuses: ['pendiente'] },
+    { key: 'aceptadas', label: 'Aceptadas', statuses: ['aceptado'] },
+    { key: 'en-proceso', label: 'En proceso', statuses: ['en_proceso'] },
+    { key: 'historial', label: 'Historial', statuses: ['finalizado', 'rechazado', 'cancelado'] },
+  ],
+};
 
 // Límites de la base (checks de service_requests)
 export const DESCRIPTION_MIN = 10;

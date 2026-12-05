@@ -117,7 +117,7 @@ Pantalla según `technician_profiles.verificacion`:
   - `en_proceso` → **Cerrar servicio** → `/tecnico/solicitudes/:id/cerrar`: mano de obra (mostrar `mano_obra_max`; si se excede, justificación ≥10), materiales con `Form.List` (máx. 50), notas → `rpc('cerrar_solicitud')`.
     - Feature `invoices`. Resumen en vivo (mano de obra + materiales = total en MXN) calculado igual que la base (`calc.ts`: redondeo a 2 decimales por partida). Confirmación final porque la factura no se puede editar.
 - **Mis reseñas** `/tecnico/resenas`: promedio y total arriba, y la lista de reseñas (estrellas, categoría · cliente · fecha, comentario).
-- **Inicio**: calificación, solicitudes pendientes y del día.
+- **Inicio** `/tecnico/inicio`: indicadores (por responder, próximas citas, finalizados, calificación) y listas cortas de nuevas solicitudes (3) y próximas citas (5). Todo sale de `v_solicitudes`; la calificación se calcula de las solicitudes calificadas para no depender del perfil cargado al iniciar sesión.
 - **Perfil**: descripción y experiencia editables; especialidades y zonas solo lectura.
 
 ## 6. Admin
@@ -128,7 +128,12 @@ Pantalla según `technician_profiles.verificacion`:
 - Detalle: datos, rechazo anterior, documentos ("Ver" abre `createSignedUrl` de 5 min; los posteriores al rechazo se marcan "Nuevo"), especialidades (`Checkbox.Group`, solo categorías activas) y zonas (`TreeSelect` múltiple con `SHOW_PARENT`: elegir un padre cubre sus subzonas).
 - "Verificar" guarda primero los cambios de especialidades/zonas (insert/delete por diferencia) y luego llama `admin_verificar_tecnico`. "Rechazar" pide motivo 10–500. En un técnico ya verificado el botón es "Quitar verificación" y avisa que se cancelan sus solicitudes abiertas.
 
-Resto: Dashboard (`admin_resumen` + reportes) · **Verificaciones** (bandeja: `pendiente` con `verificacion_solicitada_at`; detalle con documentos vía `createSignedUrl`, asignar especialidades y zonas, verificar o rechazar con motivo 10–500) · Usuarios (activar/desactivar con aviso de cancelación) · Facturas excedidas · Categorías · Zonas (`Tree`).
+**Inicio** `/admin/inicio`: indicadores de `admin_resumen()` (clientes, técnicos, calificación promedio global) + "Verificaciones por revisar", barras de solicitudes por estado y top 5 de `admin_ranking_tecnicos`.
+- "Verificaciones por revisar" se cuenta con la misma regla que la bandeja (`pendiente` **con** `verificacion_solicitada_at`). `admin_resumen.tecnicos_pendientes_verificacion` cuenta también a los que aún no envían documentos, por eso no se usa ese valor.
+
+**Reportes** `/admin/reportes`: `RangePicker` (atajos: este mes, últimos 30 días, este año; vacío = todo) → tablas de servicios por categoría y por zona (una columna por estado + total) y ranking top 10 (histórico, no depende de las fechas). Las fechas filtran por `created_at` de la solicitud y los conteos son por estado **actual**.
+
+Resto: **Verificaciones** (bandeja: `pendiente` con `verificacion_solicitada_at`; detalle con documentos vía `createSignedUrl`, asignar especialidades y zonas, verificar o rechazar con motivo 10–500) · Usuarios (activar/desactivar con aviso de cancelación) · Facturas excedidas · Categorías · Zonas (`Tree`).
 
 ## 7. Común
 

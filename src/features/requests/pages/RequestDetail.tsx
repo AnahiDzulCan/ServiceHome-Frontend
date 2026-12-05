@@ -1,14 +1,15 @@
-import { useState } from 'react';
-import { Alert, Button, Descriptions, Popconfirm, Result, Skeleton, Timeline, message } from 'antd';
-import { ArrowLeftOutlined, CloseOutlined, SearchOutlined } from '@ant-design/icons';
+import type { ReactNode } from 'react';
+import { Alert, Button, Descriptions, Result, Skeleton, Timeline } from 'antd';
+import { ArrowLeftOutlined, SearchOutlined } from '@ant-design/icons';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { formatDateTime } from '../../../utils/format';
-import { updateRequestStatus } from '../api';
+import RequestActions from '../components/RequestActions';
 import RequestStatusTag from '../components/RequestStatusTag';
-import { CLIENT_CANCELLABLE, CONTACT_VISIBLE, REQUEST_STATUS } from '../constants';
+import { CONTACT_VISIBLE, REQUEST_STATUS, type Viewer } from '../constants';
 import { useRequestDetail } from '../hooks';
-import type { RequestStatus } from '../types';
+import type { RequestRow, RequestStatus } from '../types';
 import '../../../styles/components/page.css';
+import '../../../styles/components/request-card.css';
 
 // Color del punto del historial según el estado
 const TIMELINE_COLOR: Record<RequestStatus, string> = {
@@ -20,12 +21,63 @@ const TIMELINE_COLOR: Record<RequestStatus, string> = {
   cancelado: 'gray',
 };
 
-// /cliente/solicitudes/:id
-export default function RequestDetail() {
+type AlertInfo = {
+  type: 'info' | 'success' | 'warning';
+  title: string;
+  description?: string;
+  action?: ReactNode;
+};
+
+// Aviso de arriba según quién ve la solicitud y en qué estado está
+function alertFor(viewer: Viewer, r: RequestRow, goSearch: () => void): AlertInfo | null {
+  const estado = r.estado ?? 'pendiente';
+  if (viewer === 'cliente') {
+    switch (estado) {
+      case 'pendiente':
+        return { type: 'info', title: 'Esperando respuesta del técnico', description: 'Te avisaremos cuando acepte o rechace tu solicitud.' };
+      case 'aceptado':
+        return { type: 'success', title: 'El técnico aceptó tu solicitud', description: 'Ya puedes ver su teléfono para coordinar los detalles.' };
+      case 'en_proceso':
+        return { type: 'info', title: 'El técnico está trabajando en tu servicio' };
+      case 'rechazado':
+        return {
+          type: 'warning',
+          title: 'El técnico no puede atender esta solicitud',
+          description: 'Puedes pedírselo a otro técnico de la misma categoría.',
+          action: (
+            <Button icon={<SearchOutlined />} onClick={goSearch}>
+              Buscar otro
+            </Button>
+          ),
+        };
+      case 'finalizado':
+        return { type: 'success', title: 'Servicio finalizado', description: 'Pronto podrás ver aquí la factura y calificar al técnico.' };
+      default:
+        return null;
+    }
+  }
+  switch (estado) {
+    case 'pendiente':
+      return { type: 'info', title: 'Nueva solicitud', description: 'Revisa los detalles y acéptala o recházala. El cliente verá tu teléfono cuando aceptes.' };
+    case 'aceptado':
+      return { type: 'success', title: 'Aceptaste esta solicitud', description: 'Coordina con el cliente e inicia el servicio cuando llegues al domicilio.' };
+    case 'en_proceso':
+      return { type: 'info', title: 'Servicio en proceso', description: 'Al terminar, ciérralo con la mano de obra y los materiales para generar la factura.' };
+    case 'finalizado':
+      return { type: 'success', title: 'Servicio finalizado' };
+    case 'cancelado':
+      return { type: 'warning', title: 'Esta solicitud fue cancelada' };
+    case 'rechazado':
+      return { type: 'warning', title: 'Rechazaste esta solicitud' };
+  }
+}
+
+// /cliente/solicitudes/:id y /tecnico/solicitudes/:id
+export default function RequestDetail({ viewer }: { viewer: Viewer }) {
   const { id = '' } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { detail, loading, reload } = useRequestDetail(id);
-  const [cancelling, setCancelling] = useState(false);
+  const { detail, loading, reload } = useRequestDetail(id, viewer);
+  const listPath = `/${viewer}/solicitudes`;
 
   if (loading) {
     return (
@@ -41,7 +93,7 @@ export default function RequestDetail() {
         status="404"
         title="Solicitud no encontrada"
         extra={
-          <Button type="primary" onClick={() => navigate('/cliente/solicitudes')}>
+          <Button type="primary" onClick={() => navigate(listPath)}>
             Ver mis solicitudes
           </Button>
         }
@@ -49,24 +101,18 @@ export default function RequestDetail() {
     );
   }
 
-  const { request: r, history, technicianPhone } = detail;
+  const { request: r, history, counterpartPhone } = detail;
   const estado = r.estado ?? 'pendiente';
-  const canCancel = CLIENT_CANCELLABLE.includes(estado);
+  const isClient = viewer === 'cliente';
   const contactVisible = CONTACT_VISIBLE.includes(estado);
-
-  const handleCancel = async () => {
-    setCancelling(true);
-    const error = await updateRequestStatus(id, 'cancelado');
-    setCancelling(false);
-    if (error) return message.error(error);
-    message.success('Cancelaste la solicitud');
-    await reload();
-  };
+  const alert = alertFor(viewer, r, () =>
+    navigate(`/cliente/buscar?categoria=${r.categoria_id}&zona=${r.zona_id}`),
+  );
 
   return (
     <div className="page is-narrow">
       <header>
-        <Link to="/cliente/solicitudes" className="page-back">
+        <Link to={listPath} className="page-back">
           <ArrowLeftOutlined /> Mis solicitudes
         </Link>
         <div className="page-heading">
@@ -75,48 +121,7 @@ export default function RequestDetail() {
         </div>
       </header>
 
-      {estado === 'pendiente' && (
-        <Alert
-          type="info"
-          showIcon
-          title="Esperando respuesta del técnico"
-          description="Te avisaremos cuando acepte o rechace tu solicitud."
-        />
-      )}
-      {estado === 'aceptado' && (
-        <Alert
-          type="success"
-          showIcon
-          title="El técnico aceptó tu solicitud"
-          description="Ya puedes ver su teléfono para coordinar los detalles."
-        />
-      )}
-      {estado === 'rechazado' && (
-        <Alert
-          type="warning"
-          showIcon
-          title="El técnico no puede atender esta solicitud"
-          description="Puedes pedírselo a otro técnico de la misma categoría."
-          action={
-            <Button
-              icon={<SearchOutlined />}
-              onClick={() =>
-                navigate(`/cliente/buscar?categoria=${r.categoria_id}&zona=${r.zona_id}`)
-              }
-            >
-              Buscar otro
-            </Button>
-          }
-        />
-      )}
-      {estado === 'finalizado' && (
-        <Alert
-          type="success"
-          showIcon
-          title="Servicio finalizado"
-          description="Pronto podrás ver aquí la factura y calificar al técnico."
-        />
-      )}
+      {alert && <Alert showIcon {...alert} />}
 
       <section className="surface-card">
         <h2 className="section-title">Detalles</h2>
@@ -124,13 +129,17 @@ export default function RequestDetail() {
           column={{ xs: 1, sm: 2 }}
           size="small"
           items={[
-            { key: 'tec', label: 'Técnico', children: r.tecnico_nombre ?? 'Técnico no disponible' },
+            isClient
+              ? { key: 'quien', label: 'Técnico', children: r.tecnico_nombre ?? 'Técnico no disponible' }
+              : { key: 'quien', label: 'Cliente', children: r.cliente_nombre ?? 'Cliente' },
             {
               key: 'tel',
-              label: 'Teléfono del técnico',
+              label: isClient ? 'Teléfono del técnico' : 'Teléfono del cliente',
               children: contactVisible
-                ? technicianPhone ?? 'No registrado'
-                : 'Visible cuando acepte la solicitud',
+                ? counterpartPhone ?? 'No registrado'
+                : isClient
+                  ? 'Visible cuando acepte la solicitud'
+                  : 'Visible cuando aceptes la solicitud',
             },
             {
               key: 'fecha',
@@ -169,20 +178,7 @@ export default function RequestDetail() {
         />
       </section>
 
-      {canCancel && (
-        <Popconfirm
-          title="¿Cancelar esta solicitud?"
-          description="El técnico recibirá un aviso. Esta acción no se puede deshacer."
-          okText="Sí, cancelar"
-          cancelText="No"
-          okButtonProps={{ danger: true }}
-          onConfirm={handleCancel}
-        >
-          <Button size="large" danger block icon={<CloseOutlined />} loading={cancelling}>
-            Cancelar solicitud
-          </Button>
-        </Popconfirm>
-      )}
+      <RequestActions viewer={viewer} requestId={id} estado={estado} onChanged={reload} />
     </div>
   );
 }

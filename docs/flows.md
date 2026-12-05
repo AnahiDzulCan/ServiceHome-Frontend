@@ -108,10 +108,12 @@ Pantalla según `technician_profiles.verificacion`:
 - Verificación: `Upload` → Storage `documentos-tecnicos/<uid>/<uuid>.<ext>` → insert `technician_documents` → "Enviar a revisión" (`solicitar_verificacion`).
   - El orden archivo → registro lo exige la política de insert (el archivo debe existir). Storage no tiene política de DELETE: si el insert falla, el archivo queda huérfano. Para evitarlo se valida antes de subir (tipo, 5 MB, límite de 20); los huérfanos raros se limpian desde el dashboard.
   - Tras un rechazo, "Enviar a revisión" se habilita solo con documentos posteriores a `rechazado_at` (se marcan como "Nuevo").
-- **Bandeja** `/tecnico/solicitudes`: pestañas Pendientes · Aceptadas · En proceso · Historial.
+- **Bandeja** `/tecnico/solicitudes`: pestañas Pendientes · Aceptadas · En proceso · Historial (`?ver=`), con contador en las que requieren acción. Lista y detalle son los mismos componentes del cliente con `viewer="tecnico"` (`MyRequests`, `RequestDetail`, `RequestActions`).
+  - El teléfono del cliente se muestra desde `aceptado`, igual que el del técnico al cliente (RLS permitiría verlo antes, pero ambos lo ven al mismo tiempo).
   - `pendiente` → Aceptar / Rechazar (confirmación)
   - `aceptado` → Iniciar
   - `en_proceso` → **Cerrar servicio** → `/tecnico/solicitudes/:id/cerrar`: mano de obra (mostrar `mano_obra_max`; si se excede, justificación ≥10), materiales con `Form.List` (máx. 50), notas → `rpc('cerrar_solicitud')`.
+    - Feature `invoices`. Resumen en vivo (mano de obra + materiales = total en MXN) calculado igual que la base (`calc.ts`: redondeo a 2 decimales por partida). Confirmación final porque la factura no se puede editar.
 - **Inicio**: calificación, solicitudes pendientes y del día.
 - **Perfil**: descripción y experiencia editables; especialidades y zonas solo lectura.
 

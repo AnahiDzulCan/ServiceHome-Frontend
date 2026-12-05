@@ -9,6 +9,11 @@ export const initials = (u: { nombre: string; apellidos: string }) =>
 // "4 de diciembre de 2026, 15:30" (dayjs ya está en español desde main.tsx)
 export const formatDateTime = (iso: string) => dayjs(iso).format('D [de] MMMM [de] YYYY, HH:mm');
 
+const money = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+
+// "$1,234.50" en pesos mexicanos (CLAUDE.md: Convenciones)
+export const formatMoney = (amount: number) => money.format(amount);
+
 const pad = (n: number) => String(n).padStart(2, '0');
 
 // Valor para <input type="date"> (YYYY-MM-DD) en hora local, con días de desplazamiento

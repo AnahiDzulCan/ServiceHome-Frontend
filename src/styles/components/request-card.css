@@ -69,6 +69,13 @@
   color: var(--color-muted);
 }
 
+/* Botones de acción del detalle (rechazar + aceptar) */
+.request-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
 .request-card-arrow {
   flex-shrink: 0;
   color: var(--color-muted);

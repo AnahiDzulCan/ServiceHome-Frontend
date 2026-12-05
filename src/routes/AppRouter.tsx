@@ -26,6 +26,7 @@ const AdminVerificationReview = lazy(
 const SearchTechnicians = lazy(() => import('../features/requests/pages/SearchTechnicians'));
 const MyRequests = lazy(() => import('../features/requests/pages/MyRequests'));
 const RequestDetail = lazy(() => import('../features/requests/pages/RequestDetail'));
+const CloseService = lazy(() => import('../features/invoices/pages/CloseService'));
 
 // Rutas según docs/flows.md. ComingSoon marca las pantallas que aún no se construyen.
 export default function AppRouter() {
@@ -52,8 +53,8 @@ export default function AppRouter() {
             <Route index element={<Navigate to="inicio" replace />} />
             <Route path="inicio" element={<ClientHome />} />
             <Route path="buscar" element={<SearchTechnicians />} />
-            <Route path="solicitudes" element={<MyRequests />} />
-            <Route path="solicitudes/:id" element={<RequestDetail />} />
+            <Route path="solicitudes" element={<MyRequests viewer="cliente" />} />
+            <Route path="solicitudes/:id" element={<RequestDetail viewer="cliente" />} />
             <Route path="notificaciones" element={<ComingSoon title="Notificaciones" />} />
             <Route path="perfil" element={<ComingSoon title="Perfil" extra={<SignOutButton />} />} />
           </Route>
@@ -67,9 +68,9 @@ export default function AppRouter() {
             <Route path="perfil" element={<ComingSoon title="Perfil" extra={<SignOutButton />} />} />
             <Route element={<RequireVerifiedTechnician />}>
               <Route path="inicio" element={<ComingSoon title="Inicio" />} />
-              <Route path="solicitudes" element={<ComingSoon title="Mis solicitudes" />} />
-              <Route path="solicitudes/:id" element={<ComingSoon title="Detalle de solicitud" />} />
-              <Route path="solicitudes/:id/cerrar" element={<ComingSoon title="Cerrar servicio" />} />
+              <Route path="solicitudes" element={<MyRequests viewer="tecnico" />} />
+              <Route path="solicitudes/:id" element={<RequestDetail viewer="tecnico" />} />
+              <Route path="solicitudes/:id/cerrar" element={<CloseService />} />
               <Route path="resenas" element={<ComingSoon title="Mis reseñas" />} />
               <Route path="notificaciones" element={<ComingSoon title="Notificaciones" />} />
             </Route>

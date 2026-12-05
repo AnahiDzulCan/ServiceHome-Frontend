@@ -3,8 +3,6 @@ import { Alert, Button, Empty, Select, Skeleton, Tag, Upload, message } from 'an
 import {
   CheckCircleOutlined,
   ClockCircleOutlined,
-  FileImageOutlined,
-  FilePdfOutlined,
   SendOutlined,
   UploadOutlined,
 } from '@ant-design/icons';
@@ -19,8 +17,10 @@ import {
   MAX_DOCUMENTS,
   MAX_FILE_MB,
 } from '../constants';
+import DocumentList from '../components/DocumentList';
 import { useMyDocuments } from '../hooks';
 import type { DocumentType } from '../types';
+import '../../../styles/components/page.css';
 import '../../../styles/pages/technician-verification.css';
 
 const typeOptions = (Object.keys(DOCUMENT_TYPE_LABEL) as DocumentType[]).map((value) => ({
@@ -84,10 +84,10 @@ export default function TechnicianVerification() {
   };
 
   return (
-    <div className="technician-verification">
+    <div className="page is-narrow">
       <header>
-        <h1 className="technician-verification-title">Verificación</h1>
-        <p className="technician-verification-subtitle">
+        <h1 className="page-title">Verificación</h1>
+        <p className="page-subtitle">
           Para recibir solicitudes, un administrador debe revisar tus documentos.
         </p>
       </header>
@@ -139,7 +139,7 @@ export default function TechnicianVerification() {
       )}
 
       {canUpload && (
-        <section className="technician-verification-card">
+        <section className="surface-card">
           <h2 className="section-title">Subir documento</h2>
           <div className="technician-verification-upload">
             <Select<DocumentType>
@@ -163,42 +163,25 @@ export default function TechnicianVerification() {
               </Button>
             </Upload>
           </div>
-          <p className="technician-verification-hint">
+          <p className="hint">
             PDF, JPG, PNG o WEBP · máximo {MAX_FILE_MB} MB · hasta {MAX_DOCUMENTS} documentos
           </p>
         </section>
       )}
 
-      <section className="technician-verification-card">
+      <section className="surface-card">
         <h2 className="section-title">Documentos enviados</h2>
         {loading ? (
           <Skeleton active paragraph={{ rows: 2 }} />
         ) : documents.length === 0 ? (
           <Empty description="Aún no has subido documentos" />
         ) : (
-          <ul className="document-list">
-            {documents.map((d) => (
-              <li key={d.id} className="document-item">
-                <span className="document-item-icon">
-                  {d.nombre_archivo.toLowerCase().endsWith('.pdf') ? (
-                    <FilePdfOutlined />
-                  ) : (
-                    <FileImageOutlined />
-                  )}
-                </span>
-                <div className="document-item-info">
-                  <span className="document-item-name">{d.nombre_archivo}</span>
-                  <span className="document-item-meta">
-                    {DOCUMENT_TYPE_LABEL[d.tipo as DocumentType] ?? d.tipo} ·{' '}
-                    {formatDateTime(d.created_at)}
-                  </span>
-                </div>
-                {rejected && isNew(d.created_at) && <Tag color="blue">Nuevo</Tag>}
-              </li>
-            ))}
-          </ul>
+          <DocumentList
+            documents={documents}
+            renderExtra={(d) => rejected && isNew(d.created_at) && <Tag color="blue">Nuevo</Tag>}
+          />
         )}
-        <p className="technician-verification-hint">
+        <p className="hint">
           Los documentos no se pueden borrar: quedan como historial para el administrador.
         </p>
       </section>

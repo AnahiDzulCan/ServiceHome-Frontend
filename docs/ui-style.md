@@ -85,7 +85,7 @@ Si se puede hacer clic, es un `<button type="button">` con hover y `:focus-visib
 | Subtítulo o texto secundario | 14–16px / 400, `--color-muted` |
 | Etiquetas chicas (nav inferior, detalle) | 12px / 500 |
 
-Los títulos de sección usan la clase `.section-title`.
+Los títulos de sección usan la clase `.section-title` (definida en `page.css`).
 
 **Formularios**:
 - `<Form className="app-form" layout="vertical" requiredMark={false}>` e inputs con `size="large"`. El componente importa `src/styles/components/form.css`; los ajustes propios de un formulario van en una segunda clase (p. ej. `app-form request-form`).
@@ -97,6 +97,10 @@ Los títulos de sección usan la clase `.section-title`.
 - Reglas de validación reutilizables de auth (contraseña, confirmar, teléfono) en `features/auth/validation.ts`.
 
 **Modales**: `centered`, `footer={null}` (el botón va dentro del formulario), `width` entre 440 y 560, `afterClose={() => form.resetFields()}`.
+
+**Estados de verificación**: etiqueta y color en `VERIFICATION_STATUS` (`features/verification/constants.ts`): Sin enviar=default, En revisión=gold, Rechazado=error, Verificado=success.
+
+**Lista clickeable** (bandejas): cada fila es un `<button>` con el patrón de tarjeta (avatar + textos + `RightOutlined`) y navega al detalle (ver `AdminVerificationInbox`).
 
 **Estados de solicitud**: los colores de `Tag` (pendiente=gold, aceptado=blue, en_proceso=processing, finalizado=success, rechazado=error, cancelado=default) y sus etiquetas en español se definen en **un solo** mapa compartido. Nunca se escriben a mano en cada pantalla.
 
@@ -111,7 +115,10 @@ Los títulos de sección usan la clase `.section-title`.
 - Primero celular. Salto principal en `@media (min-width: 768px)`. Ajuste opcional para pantallas muy angostas con `@media (max-width: 420px)`.
 - Navegación **propia**, no `Layout`/`Menu` de antd: `PanelLayout` muestra `BottomNav` en celular y `Sidebar` (260 px) en escritorio. Los ítems por rol salen de `navItems`.
 - Las pantallas de sesión usan `PanelLayout`. Las públicas (login, registro, recuperar) usan `AuthCard`.
-- Contenedor de cada página: `display: flex; flex-direction: column; gap: 24px; max-width: 1100px; margin-inline: auto`.
+- Estructura de cada pantalla con sesión: importar `src/styles/components/page.css` y usar sus clases, en vez de repetir estilos por página:
+  - `.page` (columna con `gap: 24px`, `max-width: 1100px` centrado); `.page.is-narrow` (760 px) para formularios y detalles.
+  - Encabezado: `.page-title` (30 px/700) + `.page-subtitle`; enlace de regreso con `.page-back` (`<Link>` + `ArrowLeftOutlined`).
+  - Secciones: `.surface-card` (tarjeta blanca con padding) con un `.section-title` dentro; textos de ayuda con `.hint`.
 - Listas de tarjetas con `grid` + `repeat(auto-fit, minmax(…, 1fr))`.
 - En celular, las tablas grandes se cambian por una lista de tarjetas, o usan `scroll={{ x: true }}`.
 

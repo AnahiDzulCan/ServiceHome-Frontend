@@ -16,6 +16,17 @@ export const ALLOWED_MIME_TYPES: Record<string, string> = {
 
 export const ACCEPT_ATTR = '.pdf,.jpg,.jpeg,.png,.webp';
 
+// Etiqueta y color de Tag por estado de verificación (único mapa compartido)
+export const VERIFICATION_STATUS: Record<
+  'pendiente' | 'en_revision' | 'rechazado' | 'verificado',
+  { label: string; color: string }
+> = {
+  pendiente: { label: 'Sin enviar', color: 'default' },
+  en_revision: { label: 'En revisión', color: 'gold' },
+  rechazado: { label: 'Rechazado', color: 'error' },
+  verificado: { label: 'Verificado', color: 'success' },
+};
+
 export const DOCUMENT_TYPE_LABEL: Record<DocumentType, string> = {
   identificacion: 'Identificación oficial',
   comprobante_domicilio: 'Comprobante de domicilio',

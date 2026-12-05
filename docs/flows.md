@@ -113,7 +113,13 @@ Pantalla según `technician_profiles.verificacion`:
 
 ## 6. Admin
 
-Dashboard (`admin_resumen` + reportes) · **Verificaciones** (bandeja: `pendiente` con `verificacion_solicitada_at`; detalle con documentos vía `createSignedUrl`, asignar especialidades y zonas, verificar o rechazar con motivo 10–500) · Usuarios (activar/desactivar con aviso de cancelación) · Facturas excedidas · Categorías · Zonas (`Tree`).
+**Verificaciones** (`/admin/verificaciones` → `/admin/verificaciones/:id`):
+- Bandeja: `pendiente` con `verificacion_solicitada_at`, el más antiguo primero; indica si es reenvío tras rechazo.
+- Filtro (`Segmented`, en la URL como `?filtro=verificado|rechazado|todos`): En revisión (por defecto) · Verificados · Rechazados · Todos. Así el admin llega al detalle de cualquier técnico (p. ej. para quitar la verificación). Al volver del detalle se conserva el filtro.
+- Detalle: datos, rechazo anterior, documentos ("Ver" abre `createSignedUrl` de 5 min; los posteriores al rechazo se marcan "Nuevo"), especialidades (`Checkbox.Group`, solo categorías activas) y zonas (`TreeSelect` múltiple con `SHOW_PARENT`: elegir un padre cubre sus subzonas).
+- "Verificar" guarda primero los cambios de especialidades/zonas (insert/delete por diferencia) y luego llama `admin_verificar_tecnico`. "Rechazar" pide motivo 10–500. En un técnico ya verificado el botón es "Quitar verificación" y avisa que se cancelan sus solicitudes abiertas.
+
+Resto: Dashboard (`admin_resumen` + reportes) · **Verificaciones** (bandeja: `pendiente` con `verificacion_solicitada_at`; detalle con documentos vía `createSignedUrl`, asignar especialidades y zonas, verificar o rechazar con motivo 10–500) · Usuarios (activar/desactivar con aviso de cancelación) · Facturas excedidas · Categorías · Zonas (`Tree`).
 
 ## 7. Común
 

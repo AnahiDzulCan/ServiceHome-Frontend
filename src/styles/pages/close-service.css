@@ -49,31 +49,9 @@
   color: var(--color-text);
 }
 
-/* ===== Resumen ===== */
-.close-service-summary dl {
-  margin: 0 0 20px;
-}
-
-.close-service-summary dl > div {
-  display: flex;
-  justify-content: space-between;
-  padding: 6px 0;
-  font-size: 15px;
-  color: var(--color-muted);
-}
-
-.close-service-summary dd {
-  margin: 0;
-  color: var(--color-text);
-}
-
-.close-service-summary .is-total {
-  margin-top: 6px;
-  padding-top: 12px;
-  border-top: 1px solid var(--color-border);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--color-text);
+/* ===== Resumen (InvoiceSummary + botón) ===== */
+.close-service-summary .invoice-summary {
+  margin-bottom: 20px;
 }
 
 @media (min-width: 560px) {

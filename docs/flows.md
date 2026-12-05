@@ -92,6 +92,8 @@ Por qué este orden: en `service_requests`, `tecnico_id` y `zona_id` son NOT NUL
 - **Cancelar** solo en `pendiente` / `aceptado`, con confirmación.
 - Teléfono/dirección del técnico solo en `aceptado` / `en_proceso` / `finalizado` (RLS).
 - En `finalizado`: factura (`invoices` + `invoice_items`) y **Calificar** (1–5 + comentario ≤1000) si aún no hay reseña.
+  - `InvoiceSection` (feature `invoices`) y `ReviewSection` (feature `reviews`) se muestran en el detalle de ambos roles. El técnico ve la reseña del cliente o "aún no califica"; la justificación por exceder el tope solo la ven técnico y admin.
+  - `reviews.tecnico_id` lo fija el trigger `validate_review`; el promedio lo recalcula `refresh_technician_rating`. Una reseña por solicitud (`23505` → "Ya calificaste este servicio").
 
 ## 5. Técnico
 
@@ -114,6 +116,7 @@ Pantalla según `technician_profiles.verificacion`:
   - `aceptado` → Iniciar
   - `en_proceso` → **Cerrar servicio** → `/tecnico/solicitudes/:id/cerrar`: mano de obra (mostrar `mano_obra_max`; si se excede, justificación ≥10), materiales con `Form.List` (máx. 50), notas → `rpc('cerrar_solicitud')`.
     - Feature `invoices`. Resumen en vivo (mano de obra + materiales = total en MXN) calculado igual que la base (`calc.ts`: redondeo a 2 decimales por partida). Confirmación final porque la factura no se puede editar.
+- **Mis reseñas** `/tecnico/resenas`: promedio y total arriba, y la lista de reseñas (estrellas, categoría · cliente · fecha, comentario).
 - **Inicio**: calificación, solicitudes pendientes y del día.
 - **Perfil**: descripción y experiencia editables; especialidades y zonas solo lectura.
 

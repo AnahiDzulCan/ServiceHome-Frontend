@@ -27,6 +27,7 @@ const SearchTechnicians = lazy(() => import('../features/requests/pages/SearchTe
 const MyRequests = lazy(() => import('../features/requests/pages/MyRequests'));
 const RequestDetail = lazy(() => import('../features/requests/pages/RequestDetail'));
 const CloseService = lazy(() => import('../features/invoices/pages/CloseService'));
+const TechnicianReviews = lazy(() => import('../features/reviews/pages/TechnicianReviews'));
 
 // Rutas según docs/flows.md. ComingSoon marca las pantallas que aún no se construyen.
 export default function AppRouter() {
@@ -71,7 +72,7 @@ export default function AppRouter() {
               <Route path="solicitudes" element={<MyRequests viewer="tecnico" />} />
               <Route path="solicitudes/:id" element={<RequestDetail viewer="tecnico" />} />
               <Route path="solicitudes/:id/cerrar" element={<CloseService />} />
-              <Route path="resenas" element={<ComingSoon title="Mis reseñas" />} />
+              <Route path="resenas" element={<TechnicianReviews />} />
               <Route path="notificaciones" element={<ComingSoon title="Notificaciones" />} />
             </Route>
           </Route>

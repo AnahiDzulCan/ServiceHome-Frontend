@@ -100,6 +100,10 @@ Los títulos de sección usan la clase `.section-title` (definida en `page.css`)
 
 **Estados de verificación**: etiqueta y color en `VERIFICATION_STATUS` (`features/verification/constants.ts`): Sin enviar=default, En revisión=gold, Rechazado=error, Verificado=success.
 
+**Estrellas**: `Rate` de antd con color `var(--color-star)` (ver `review.css`); nunca el amarillo por defecto de antd.
+
+**Montos**: siempre con `formatMoney()` (MXN). Resumen de factura con `<InvoiceSummary>` (mano de obra + materiales = total).
+
 **Lista clickeable** (bandejas): cada fila es un `<button>` con el patrón de tarjeta (avatar + textos + `RightOutlined`) y navega al detalle (ver `AdminVerificationInbox`).
 
 **Estados de solicitud**: los colores de `Tag` (pendiente=gold, aceptado=blue, en_proceso=processing, finalizado=success, rechazado=error, cancelado=default) y sus etiquetas en español se definen en **un solo** mapa compartido: `REQUEST_STATUS` en `features/requests/constants.ts`, usado por `<RequestStatusTag>`. Nunca se escriben a mano en cada pantalla.

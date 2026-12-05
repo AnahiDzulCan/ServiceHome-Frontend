@@ -3,6 +3,8 @@ import { Alert, Button, Descriptions, Result, Skeleton, Timeline } from 'antd';
 import { ArrowLeftOutlined, SearchOutlined } from '@ant-design/icons';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { formatDateTime } from '../../../utils/format';
+import InvoiceSection from '../../invoices/components/InvoiceSection';
+import ReviewSection from '../../reviews/components/ReviewSection';
 import RequestActions from '../components/RequestActions';
 import RequestStatusTag from '../components/RequestStatusTag';
 import { CONTACT_VISIBLE, REQUEST_STATUS, type Viewer } from '../constants';
@@ -51,7 +53,9 @@ function alertFor(viewer: Viewer, r: RequestRow, goSearch: () => void): AlertInf
           ),
         };
       case 'finalizado':
-        return { type: 'success', title: 'Servicio finalizado', description: 'Pronto podrás ver aquí la factura y calificar al técnico.' };
+        return r.calificacion === null
+          ? { type: 'success', title: 'Servicio finalizado', description: 'Revisa la factura y califica al técnico: tu opinión ayuda a otros clientes.' }
+          : { type: 'success', title: 'Servicio finalizado', description: 'Gracias por calificar este servicio.' };
       default:
         return null;
     }
@@ -177,6 +181,13 @@ export default function RequestDetail({ viewer }: { viewer: Viewer }) {
           }))}
         />
       </section>
+
+      {estado === 'finalizado' && (
+        <>
+          <InvoiceSection requestId={id} showJustification={!isClient} />
+          <ReviewSection viewer={viewer} request={r} onReviewed={reload} />
+        </>
+      )}
 
       <RequestActions viewer={viewer} requestId={id} estado={estado} onChanged={reload} />
     </div>

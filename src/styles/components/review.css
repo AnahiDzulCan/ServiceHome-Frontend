@@ -1,0 +1,78 @@
+.review-stars {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Estrellas con el token de la marca (antd usa su propio amarillo) */
+.review-stars .ant-rate,
+.review-overview .ant-rate,
+.review-rate-input.ant-rate {
+  color: var(--color-star);
+}
+
+.review-rate-input.ant-rate {
+  font-size: 30px;
+}
+
+.review-stars-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.review-comment {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.review-pending {
+  margin: 0;
+}
+
+/* ===== Mis reseñas ===== */
+.review-overview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+.review-overview-score {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.review-overview-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--color-muted);
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review-item {
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.review-item-meta {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--color-muted);
+}

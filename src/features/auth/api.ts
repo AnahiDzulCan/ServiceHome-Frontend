@@ -81,7 +81,9 @@ export async function fetchCurrentUser(
   if (role === 'tecnico') {
     const { data, error } = await supabase
       .from('technician_profiles')
-      .select('verificacion, verificacion_solicitada_at, promedio_calificacion, total_calificaciones')
+      .select(
+        'verificacion, verificacion_solicitada_at, motivo_rechazo, rechazado_at, promedio_calificacion, total_calificaciones',
+      )
       .eq('profile_id', userId)
       .maybeSingle();
     if (error) return { data: null, error: error.message };

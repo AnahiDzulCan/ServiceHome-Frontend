@@ -1,8 +1,13 @@
-export const fullName = (u: { nombre: string; apellidos: string }) =>
+import dayjs from 'dayjs';
+
+export const fullName =(u: { nombre: string; apellidos: string }) =>
   `${u.nombre} ${u.apellidos}`.trim();
 
 export const initials = (u: { nombre: string; apellidos: string }) =>
   `${u.nombre.charAt(0)}${u.apellidos.charAt(0)}`.toUpperCase();
+
+// "4 de diciembre de 2026, 15:30" (dayjs ya está en español desde main.tsx)
+export const formatDateTime = (iso: string) => dayjs(iso).format('D [de] MMMM [de] YYYY, HH:mm');
 
 const pad = (n: number) => String(n).padStart(2, '0');
 

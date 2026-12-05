@@ -14,6 +14,9 @@ const ForgotPassword = lazy(() => import('../features/auth/pages/ForgotPassword'
 const ResetPassword = lazy(() => import('../features/auth/pages/ResetPassword'));
 const NotFound = lazy(() => import('../components/common/NotFound'));
 const ClientHome = lazy(() => import('../features/home/pages/ClientHome'));
+const TechnicianVerification = lazy(
+  () => import('../features/verification/pages/TechnicianVerification'),
+);
 
 // Rutas según docs/flows.md. ComingSoon marca las pantallas que aún no se construyen.
 export default function AppRouter() {
@@ -51,7 +54,7 @@ export default function AppRouter() {
         <Route path="/tecnico" element={<RequireRole role="tecnico" />}>
           <Route element={<PanelLayout />}>
             <Route index element={<Navigate to="inicio" replace />} />
-            <Route path="verificacion" element={<ComingSoon title="Verificación" />} />
+            <Route path="verificacion" element={<TechnicianVerification />} />
             <Route path="perfil" element={<ComingSoon title="Perfil" extra={<SignOutButton />} />} />
             <Route element={<RequireVerifiedTechnician />}>
               <Route path="inicio" element={<ComingSoon title="Inicio" />} />

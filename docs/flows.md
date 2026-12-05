@@ -102,6 +102,8 @@ Pantalla según `technician_profiles.verificacion`:
 
 - Sin verificar, el menú muestra solo **Verificación** y **Perfil**.
 - Verificación: `Upload` → Storage `documentos-tecnicos/<uid>/<uuid>.<ext>` → insert `technician_documents` → "Enviar a revisión" (`solicitar_verificacion`).
+  - El orden archivo → registro lo exige la política de insert (el archivo debe existir). Storage no tiene política de DELETE: si el insert falla, el archivo queda huérfano. Para evitarlo se valida antes de subir (tipo, 5 MB, límite de 20); los huérfanos raros se limpian desde el dashboard.
+  - Tras un rechazo, "Enviar a revisión" se habilita solo con documentos posteriores a `rechazado_at` (se marcan como "Nuevo").
 - **Bandeja** `/tecnico/solicitudes`: pestañas Pendientes · Aceptadas · En proceso · Historial.
   - `pendiente` → Aceptar / Rechazar (confirmación)
   - `aceptado` → Iniciar
@@ -124,8 +126,10 @@ La base empieza vacía: para probar el flujo del cliente hace falta un técnico 
 
 1. Rutas base: `/`, protección por sesión/rol, 404, `lazy()`.
 2. Auth: login con `my_role()`, registro cliente/técnico, recuperar contraseña.
-3. Admin: cuenta admin por SQL; verificaciones (asignar categorías/zonas).
-4. Técnico: verificación con documentos; bandeja; cerrar servicio.
+3. Verificación de técnicos, en este orden (el admin no puede verificar sin documentos):
+   - 3a. Técnico: subir documentos y enviar a revisión.
+   - 3b. Admin: cuenta admin por SQL; bandeja de verificaciones (asignar categorías/zonas, verificar o rechazar).
+4. Técnico: bandeja de solicitudes; cerrar servicio.
 5. Cliente: buscar técnico → solicitar → mis solicitudes → calificar.
 6. Notificaciones, perfiles, reportes.
 

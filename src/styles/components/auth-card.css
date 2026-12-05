@@ -16,6 +16,13 @@
   text-align: center;
 }
 
+/* Celulares angostos: menos relleno para que el formulario tenga más ancho */
+@media (max-width: 420px) {
+  .auth-card {
+    padding: 28px 20px;
+  }
+}
+
 .auth-icon {
   width: 60px;
   height: 60px;

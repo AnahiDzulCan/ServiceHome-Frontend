@@ -6,6 +6,7 @@ import { useAuth } from '../../auth/hooks';
 import { mockAnnouncements } from '../../../mocks/announcements';
 import { mockCategories } from '../../../mocks/categories';
 import type { Category } from '../../catalog/types';
+import '../../../styles/components/page.css';
 import '../../../styles/pages/client-home.css';
 
 export default function ClientHome() {
@@ -25,7 +26,7 @@ export default function ClientHome() {
   };
 
   return (
-    <div className="client-home">
+    <div className="page">
       <AnnouncementCarousel items={items} />
 
       <section>

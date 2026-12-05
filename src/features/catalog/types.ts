@@ -8,7 +8,9 @@ export interface Category {
   mano_obra_max: number | null;
 }
 
-export type Zone = Pick<Tables<'zones'>, 'id' | 'nombre' | 'zona_padre_id'>;
+export type CategoryOption = Pick<Tables<'service_categories'>, 'id' | 'nombre'>;
+
+export type Zone =Pick<Tables<'zones'>, 'id' | 'nombre' | 'zona_padre_id'>;
 
 // Nodo para TreeSelect / Tree de antd
 export interface ZoneNode {

@@ -5,5 +5,5 @@ export type DocumentType = 'identificacion' | 'comprobante_domicilio' | 'certifi
 
 export type TechnicianDocument = Pick<
   Tables<'technician_documents'>,
-  'id' | 'tipo' | 'nombre_archivo' | 'created_at'
+  'id' | 'tipo' | 'nombre_archivo' | 'storage_path' | 'created_at'
 >;

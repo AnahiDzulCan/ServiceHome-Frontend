@@ -1,0 +1,14 @@
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+  PNPM_VERSION = "12.21.0"
+
+# SPA: cualquier ruta (p. ej. /cliente/solicitudes/123) sirve index.html
+# y React Router decide qué pantalla mostrar
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

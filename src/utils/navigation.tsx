@@ -44,6 +44,7 @@ const menus = {
     { key: '/admin/reportes', label: 'Reportes', icon: <BarChartOutlined /> },
     { key: '/admin/categorias', label: 'Categorías', icon: <AppstoreOutlined /> },
     { key: '/admin/zonas', label: 'Zonas', icon: <EnvironmentOutlined /> },
+    { key: '/admin/perfil', label: 'Perfil', icon: <UserOutlined /> },
   ],
 } satisfies Record<string, NavItem[]>;
 
